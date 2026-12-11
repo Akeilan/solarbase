@@ -30,6 +30,7 @@ skip those.
 | cool-retro-term profile, Chordamp skin, Teams theme setting and tray icon | app settings | `state/files/` |
 | App UI branches: Nemo, terminal, Cinnamon, Teams, Whatsie, Signal | `~/src/mint-vision-ui` | commit in `state/ui-branches-commit` |
 | Claude app look (a mod) | | `claude-mod/retro-vision` |
+| Firefox Glass: see-through web pages over the blurred desktop | menu entry; profile in `~/.local/share/mint-vision-firefox` | `firefox-glass/` |
 
 ## What off/on change
 
@@ -44,3 +45,19 @@ skip those.
 
 The update watcher for the UI branches is turned off with the theme, so stock
 Nemo and terminal don't get flagged for rebuilding while you try other themes.
+
+## Firefox Glass
+
+Mint's own Firefox in a separate profile (your normal Firefox profile is
+untouched). Every page background is clear: the window shows the desktop,
+blurred by the Cinnamon UI branch, through a light Mint Vision tint; text is
+white, links cyan, images and video unchanged. Sites that break can keep their
+normal look:
+
+```bash
+~/src/commodore-solar/firefox-glass/firefox-glass except add netflix.com
+```
+
+(restart Firefox Glass to apply; `except list`, `except remove`). No Firefox
+rebuild is involved, so Mint's Firefox updates keep coming; the look lives in
+`firefox-glass/user.js` and `firefox-glass/chrome/`.

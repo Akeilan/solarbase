@@ -1,0 +1,20 @@
+/* Mint Vision glass pages: every page background is clear (the window shows
+ * the blurred desktop through a light tint); text is white, links cyan;
+ * images and video stay as they are. */
+@-moz-document regexp("(https?|file)://.*") {
+  html, body, *, *::before, *::after {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border-color: rgba(178, 171, 230, 0.25) !important;
+    text-shadow: 0 0 3px rgba(18, 14, 44, 0.8) !important;
+  }
+  a, a * { color: #4fe3ff !important; }
+  a:visited, a:visited * { color: #b2abe6 !important; }
+  input, textarea, select, button, [role="button"], [role="textbox"], [contenteditable="true"] {
+    background-color: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(178, 171, 230, 0.35) !important;
+  }
+  ::placeholder { color: rgba(178, 171, 230, 0.7) !important; }
+  ::selection { background-color: #705edf !important; color: #ffffff !important; }
+  mark { background-color: rgba(51, 242, 191, 0.3) !important; }
+}
