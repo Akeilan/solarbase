@@ -18,3 +18,18 @@
   ::selection { background-color: #705edf !important; color: #ffffff !important; }
   mark { background-color: rgba(51, 242, 191, 0.3) !important; }
 }
+
+/* Firefox's own start pages (New Tab, Home, blank, private window): clear
+ * backgrounds too; their text is already light in dark mode. */
+@-moz-document url-prefix("about:newtab"), url-prefix("about:home"),
+               url-prefix("about:blank"), url-prefix("about:privatebrowsing") {
+  :root {
+    --newtab-background-color: transparent !important;
+    --newtab-background-color-secondary: rgba(255, 255, 255, 0.08) !important;
+    --in-content-page-background: transparent !important;
+  }
+  html, body, main, .outer-wrapper, .activity-stream, #root, .non-collapsible-section {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+}
