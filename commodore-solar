@@ -68,7 +68,7 @@ stop_extras() {
   pkill -x cairo-dock 2>/dev/null
   pkill -x conky 2>/dev/null
   # anchored so it can only match the wallpaper process itself; it stops its mpv players
-  pkill -f '^python3 [^ ]*/retro-theme/live-wallpaper[.]py' 2>/dev/null
+  pkill -f '^(/usr/bin/)?python3 [^ ]*/retro-theme/live-wallpaper[.]py' 2>/dev/null
   true
 }
 
@@ -106,7 +106,7 @@ cur_mode() {
 cmd_status() {
   echo "Commodore Solar is $(cur_mode)."
   printf '  desktop theme  %s\n' "$(gsettings get org.cinnamon.theme name)"
-  printf '  dock/HUD/wallpaper  %s\n' "$(for p in cairo-dock conky; do pgrep -x $p >/dev/null && printf '%s ' $p; done; pgrep -f '^python3 [^ ]*/retro-theme/live-wallpaper[.]py' >/dev/null && printf 'live-wallpaper')"
+  printf '  dock/HUD/wallpaper  %s\n' "$(for p in cairo-dock conky; do pgrep -x $p >/dev/null && printf '%s ' $p; done; pgrep -f '^(/usr/bin/)?python3 [^ ]*/retro-theme/live-wallpaper[.]py' >/dev/null && printf 'live-wallpaper')"
   for p in nemo gnome-terminal cinnamon; do printf '  %-14s %s\n' "$p" "$(dpkg-query -W -f='${Version}' $p 2>/dev/null)"; done
   for a in "${APPS[@]}"; do printf '  %-14s %s\n' "${a##*.}" "$([ -L "$HOME/.local/share/applications/$a.desktop" ] && echo 'UI branch' || echo stock)"; done
   printf '  Firefox Glass  %s\n' "$([ -L "$HOME/.local/share/applications/firefox-glass.desktop" ] && echo 'in menu' || echo off)"
