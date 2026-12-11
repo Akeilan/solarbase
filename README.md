@@ -58,6 +58,11 @@ normal look:
 ~/src/commodore-solar/firefox-glass/firefox-glass except add netflix.com
 ```
 
-(restart Firefox Glass to apply; `except list`, `except remove`). No Firefox
+(restart Firefox Glass to apply; `except list`, `except remove`).
+
+Blur is built in: `firefox-glass/blur/glass-blur.c`, a small helper Firefox
+Glass loads at start, marks each Firefox window with the standard blur request
+as it opens, and the Cinnamon UI branch blurs behind it. It is built on first
+launch (needs gcc and libx11-dev). No Firefox
 rebuild is involved, so Mint's Firefox updates keep coming; the look lives in
 `firefox-glass/user.js` and `firefox-glass/chrome/`.

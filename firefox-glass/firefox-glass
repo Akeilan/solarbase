@@ -38,23 +38,12 @@ open(out, "w").write(text.replace(old, "@-moz-document regexp(\"" + css_rx + "\"
 ' "$HERE/chrome/userContent.base.css" "$PROFILE/chrome/userContent.css"
 }
 
-# Ask Cinnamon to blur behind each Firefox Glass window as it opens (it only
-# tags windows once; Cinnamon's UI branch does the blur and follows the window).
-tag_windows() {
-  exec 9>"$PROFILE/.blur-tagger.lock"
-  flock -n 9 || return 0            # one tagger per session
-  tag() {
-    for id in $(wmctrl -lx 2>/dev/null | awk -v c="$CLASS" '$3 ~ c {print $1}'); do
-      xprop -id "$id" _KDE_NET_WM_BLUR_BEHIND_REGION 2>/dev/null | grep -q '= ' && continue
-      xprop -id "$id" -f _KDE_NET_WM_BLUR_BEHIND_REGION 32c -set _KDE_NET_WM_BLUR_BEHIND_REGION 0
-    done
-  }
-  tag
-  xprop -root -spy _NET_CLIENT_LIST 2>/dev/null | while read -r _; do
-    tag
-    pgrep -f -- "--profile $PROFILE" >/dev/null || break   # Firefox Glass closed
-  done
-}
+# Blur: a small helper Firefox loads at start marks each of its windows with
+# the standard blur request as it opens (see blur/glass-blur.c).
+BLUR_SO="$HOME/.local/share/mint-vision-firefox/lib/glass-blur.so"
+if [ ! -f "$BLUR_SO" ] || [ "$HERE/blur/glass-blur.c" -nt "$BLUR_SO" ]; then
+  "$HERE/blur/build.sh" >/dev/null 2>&1 || true
+fi
 
 case "${1:-}" in
   except)
@@ -71,5 +60,5 @@ esac
 if ! pgrep -f -- "--profile $PROFILE" >/dev/null; then
   write_profile
 fi
-( tag_windows ) >/dev/null 2>&1 &
+[ -f "$BLUR_SO" ] && export LD_PRELOAD="$BLUR_SO${LD_PRELOAD:+:$LD_PRELOAD}"
 exec firefox --class "$CLASS" --name "$CLASS" --profile "$PROFILE" "$@"
