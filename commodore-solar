@@ -76,7 +76,7 @@ start_extras() {
   for a in "${AUTOSTART[@]}"; do
     [ -f "$HOME/.config/autostart/$a" ] || continue
     cmd=$(sed -n 's/^Exec=//p' "$HOME/.config/autostart/$a" | head -1)
-    (setsid sh -c "$cmd" >/dev/null 2>&1 &)
+    (cd "$HOME" && setsid sh -c "$cmd" >/dev/null 2>&1 &)   # apps they open start in ~
   done
 }
 
