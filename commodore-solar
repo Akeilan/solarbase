@@ -57,6 +57,11 @@ copy() {  # copy SRC DST, directories mirrored
   fi
 }
 
+set_browser() {  # default web browser, by .desktop name
+  xdg-settings set default-web-browser "$1" 2>/dev/null
+  for m in x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml; do xdg-mime default "$1" "$m"; done
+}
+
 crt_db() { ls "$CRT_DB_DIR"/*.sqlite 2>/dev/null | head -1; }
 
 stop_extras() {
@@ -132,6 +137,7 @@ cmd_off() {
     l="$HOME/.local/share/applications/$a.desktop"; [ -L "$l" ] && rm -f "$l"
   done
   rm -f "$HOME/.local/share/applications/firefox-glass.desktop"
+  [ "$(xdg-settings get default-web-browser 2>/dev/null)" = firefox-glass.desktop ] && set_browser "$(cat "$PRE/default-browser.txt")"
   [ -f "$TEAMS_CFG" ] && { python3 -I "$PKG/tools/jsonkey.py" "$TEAMS_CFG" del appearance.cssName; python3 -I "$PKG/tools/jsonkey.py" "$TEAMS_CFG" del tray.icon; }
   update-desktop-database "$HOME/.local/share/applications" 2>/dev/null
   systemctl --user disable --now mint-vision-ui-watch.path >/dev/null 2>&1
@@ -161,6 +167,7 @@ cmd_on() {
     [ -n "$d" ] && ln -sfn "$d" "$HOME/.local/share/applications/$a.desktop"
   done
   ln -sfn "$PKG/firefox-glass/firefox-glass.desktop" "$HOME/.local/share/applications/firefox-glass.desktop"
+  set_browser firefox-glass.desktop
   if [ -f "$TEAMS_CFG" ] && [ -f "$F/teams/config.json" ]; then
     python3 -I "$PKG/tools/jsonkey.py" "$TEAMS_CFG" set appearance "$(python3 -I "$PKG/tools/jsonkey.py" "$F/teams/config.json" get appearance)"
     python3 -I "$PKG/tools/jsonkey.py" "$TEAMS_CFG" set tray "$(python3 -I "$PKG/tools/jsonkey.py" "$F/teams/config.json" get tray)"
