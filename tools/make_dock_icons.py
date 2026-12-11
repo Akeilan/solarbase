@@ -76,6 +76,12 @@ GLYPHS = {
     "messages": (GREEN, """
   <path d="M24 34a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H46l-14 12V66a8 8 0 0 1-8-8z"/>
   <path d="M88 50h8a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8v12L82 88H62a8 8 0 0 1-8-8v-2"/>"""),
+    # secure messages: the chat bubbles with a padlock in the front one
+    "secure-messages": (GREEN, """
+  <path d="M24 34a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H46l-14 12V66a8 8 0 0 1-8-8z"/>
+  <path d="M88 50h8a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8v12L82 88H62a8 8 0 0 1-8-8v-2"/>
+  <path d="M46 45v-5a6 6 0 0 1 12 0v5" stroke-width="4.5"/>
+  <rect x="41" y="45" width="22" height="14" rx="3" stroke-width="4.5"/>"""),
     # games: a game controller
     "games": (MINT, """
   <path d="M40 42h48c12 0 20 10 22 26l2 14c1 10-10 16-17 8l-9-10H42l-9 10c-7 8-18 2-17-8l2-14c2-16 10-26 22-26z"/>
