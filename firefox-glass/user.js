@@ -10,3 +10,4 @@ user_pref("browser.display.document_color_use", 0);
 user_pref("layout.css.prefers-color-scheme.content-override", 0); // sites in dark mode
 user_pref("browser.shell.checkDefaultBrowser", false);
 user_pref("browser.aboutwelcome.enabled", false);
+user_pref("browser.startup.homepage", "http://giggle.local:4242/"); // Giggle, the home search engine
