@@ -73,6 +73,7 @@ stop_extras() {
 }
 
 start_extras() {
+  mkdir -p "$HOME/.local/bin" && ln -sfn "$PKG/tools/cairo-dock" "$HOME/.local/bin/cairo-dock"   # keeps the dock at home
   for a in "${AUTOSTART[@]}"; do
     [ -f "$HOME/.config/autostart/$a" ] || continue
     cmd=$(sed -n 's/^Exec=//p' "$HOME/.config/autostart/$a" | head -1)
