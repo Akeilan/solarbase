@@ -11,3 +11,5 @@ user_pref("layout.css.prefers-color-scheme.content-override", 0); // sites in da
 user_pref("browser.shell.checkDefaultBrowser", false);
 user_pref("browser.aboutwelcome.enabled", false);
 user_pref("browser.startup.homepage", "http://giggle.local:4242/"); // Giggle, the home search engine
+// Save dialogs through the desktop portal: Filescape shows where the file will go
+user_pref("widget.use-xdg-desktop-portal.file-picker", 1);
