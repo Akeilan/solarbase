@@ -82,8 +82,8 @@ GLYPHS = {
   <path d="M88 50h8a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8v12L82 88H62a8 8 0 0 1-8-8v-2"/>
   <path d="M46 45v-5a6 6 0 0 1 12 0v5" stroke-width="4.5"/>
   <rect x="41" y="45" width="22" height="14" rx="3" stroke-width="4.5"/>"""),
-    # file landscape: blocks standing on a platform, linked to one behind
-    "filescape": (CYAN, """
+    # Atlas, the file landscape: blocks standing on a platform, linked to one behind
+    "atlas": (CYAN, """
   <path d="M22 92l14-12h56l14 12z" stroke-width="5"/>
   <path d="M40 84V62h12v22M58 84V46h12v38M76 84V68h12v16" stroke-width="5"/>
   <path d="M64 46V30M50 30h28" stroke-width="4" stroke-opacity=".7"/>"""),
