@@ -2,7 +2,10 @@
 """Play a looping video as the desktop background on every monitor (X11/Cinnamon).
 
 One borderless desktop-type window per monitor, each with mpv embedded.
-nemo-desktop is restarted afterwards so its icons stack above the video.
+nemo-desktop is restarted afterwards so its icons stack above the video,
+unless Nemo isn't drawing the desktop (org.nemo.desktop show-desktop-icons
+off: Atlas draws it, as `atlas --desktop`). The windows are lowered every few
+seconds, so either one's icons stay above the video.
 """
 import os
 import subprocess
@@ -13,7 +16,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 gi.require_version("GdkX11", "3.0")
-from gi.repository import Gdk, GdkX11, GLib, Gtk  # noqa: F401
+from gi.repository import Gdk, GdkX11, Gio, GLib, Gtk  # noqa: F401
 
 GLib.set_prgname("retro-live-wallpaper")
 
@@ -52,9 +55,18 @@ def make_window(geom):
     return win
 
 
+def nemo_draws_desktop():
+    src = Gio.SettingsSchemaSource.get_default()
+    if not src or not src.lookup("org.nemo.desktop", True):
+        return False
+    return Gio.Settings.new("org.nemo.desktop").get_boolean("show-desktop-icons")
+
+
 def restart_nemo_desktop():
     # nemo-desktop must ignore our window (see org.nemo.desktop
     # ignored-desktop-handlers) and be mapped after it, so its icons stay on top.
+    if not nemo_draws_desktop():
+        return False            # another program draws the desktop: leave it be
     subprocess.run(["pkill", "-x", "nemo-desktop"])
     time.sleep(0.5)
     subprocess.run(["sh", "-c", "setsid nemo-desktop >/dev/null 2>&1 </dev/null &"])
