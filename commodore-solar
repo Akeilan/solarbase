@@ -168,7 +168,7 @@ cmd_on() {
     [ -n "$d" ] && ln -sfn "$d" "$HOME/.local/share/applications/$a.desktop"
   done
   ln -sfn "$PKG/firefox-glass/firefox-glass.desktop" "$HOME/.local/share/applications/firefox-glass.desktop"
-  set_browser firefox-glass.desktop
+  set_browser com.brave.Browser.desktop   # (Firefox Glass stays in the menu; its see-through pages got in the way)
   if [ -f "$TEAMS_CFG" ] && [ -f "$F/teams/config.json" ]; then
     python3 -I "$PKG/tools/jsonkey.py" "$TEAMS_CFG" set appearance "$(python3 -I "$PKG/tools/jsonkey.py" "$F/teams/config.json" get appearance)"
     python3 -I "$PKG/tools/jsonkey.py" "$TEAMS_CFG" set tray "$(python3 -I "$PKG/tools/jsonkey.py" "$F/teams/config.json" get tray)"
