@@ -40,6 +40,7 @@ EXCLUDE = {"scaling-factor", "text-scaling-factor", "clock-show-date", "clock-sh
 
 # Cinnamon sections Orrery has its own copy of
 MIRROR = ["org/cinnamon/desktop/interface", "org/cinnamon/desktop/screensaver",
+          "org/cinnamon/desktop/background", "org/cinnamon/desktop/background/slideshow",
           "org/cinnamon/desktop/wm/preferences", "org/cinnamon/sounds"]
 
 def orrery_keys():
