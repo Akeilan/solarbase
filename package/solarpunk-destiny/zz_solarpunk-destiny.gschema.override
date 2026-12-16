@@ -1,0 +1,11 @@
+# Solarpunk Destiny: the desktop's defaults (each user can change them). Named
+# to come after Commodore Solar's, which it builds on (the last one read wins).
+[org.orrery.desktop.background]
+picture-uri='file:///usr/share/backgrounds/solarpunk-destiny/river.mp4'
+picture-options='zoom'
+
+[org.orrery.wallpaper]
+screen-uris=['file:///usr/share/backgrounds/solarpunk-destiny/river-back.mp4']
+
+[x.dm.slick-greeter]
+background='/usr/share/backgrounds/solarpunk-destiny/river.png'

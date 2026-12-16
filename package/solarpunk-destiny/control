@@ -1,0 +1,17 @@
+Package: solarpunk-destiny
+Version: @VERSION@
+Architecture: all
+Maintainer: Commodore Solar <348769635+Akeilan@users.noreply.github.com>
+Installed-Size: @SIZE@
+Depends: commodore-solar (>= @VERSION@), orrery-desktop (>= 0.2.11), plymouth (>= 0.9.5)
+Recommends: conky-all | conky-std, lm-sensors
+Section: x11
+Priority: optional
+Description: Solarpunk Destiny, the forest river look for the Orrery desktop
+ Builds on Commodore Solar's app theme, icons, cursors and font, and makes
+ these the desktop's defaults: the forest river video as the background (a
+ second take of it on the other screens), the solar crystal backgrounds, a
+ system monitor card in the main screen's top-right corner, Atlas in its
+ Radial layout with its Solar look, and a boot splash of dawn on the river.
+ .
+ Each user can still choose otherwise in Orrery's Settings and in Atlas.

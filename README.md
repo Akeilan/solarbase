@@ -66,3 +66,25 @@ as it opens, and the Cinnamon UI branch blurs behind it. It is built on first
 launch (needs gcc and libx11-dev). No Firefox
 rebuild is involved, so Mint's Firefox updates keep coming; the look lives in
 `firefox-glass/user.js` and `firefox-glass/chrome/`.
+
+## The packages: `commodore-solar` and `solarpunk-destiny`
+
+For the Orrery desktop (not Cinnamon), `package/build.sh` builds two Debian
+packages into `build/`:
+
+- **commodore-solar**: the app theme (GTK 3), icons, cursors and the mono font,
+  installed under the Commodore Solar name; the neon grid and other retro
+  backgrounds; the sounds; the login screen's look; Orrery's defaults for all
+  of these; and the boot splash, a striped sun rising over a neon grid
+  (`splash/`, drawn by `retro-theme/make_splash.py`).
+- **solarpunk-destiny**, which builds on it: the forest river videos (a second
+  take on the other screens) and the solar backgrounds; the system monitor card
+  in the main screen's top-right corner (`destiny/hud/`, which finds the
+  computer's sensors and network itself); Atlas's Radial layout and Solar look
+  (`/etc/xdg/atlas/`); and the boot splash, dawn on the forest river
+  (`destiny/splash/`, drawn by `destiny/make_splash.py`).
+
+Their defaults are GSettings overrides, so each user's own choices still win.
+The boot splash is the computer's: each package adds its own as a
+`default.plymouth` choice (Solarpunk Destiny's ranks highest) and rebuilds the
+startup image. Removing a package gives back the one before.

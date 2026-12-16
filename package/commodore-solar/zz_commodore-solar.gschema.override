@@ -1,0 +1,45 @@
+# Commodore Solar: the desktop's defaults (each user can change them). Named to come
+# after the other overrides (they are read in name order; the last one wins).
+[org.orrery.desktop.interface]
+gtk-theme='Commodore-Solar'
+icon-theme='Commodore-Solar'
+cursor-theme='Commodore-Solar-Cursor'
+
+[org.orrery.desktop.wm.preferences]
+theme='Commodore-Solar'
+titlebar-font='DejaVu Sans Mono Bold 10'
+titlebar-uses-system-font=false
+
+[org.orrery.desktop.background]
+picture-uri='file:///usr/share/backgrounds/commodore-solar/neon.mp4'
+picture-options='zoom'
+
+[org.orrery.desktop.screensaver]
+default-message='READY.'
+use-custom-format=true
+date-format='%a %-d %b %Y'
+font-date='Commodore Solar Mono Bold 18'
+font-message='DejaVu Sans Mono Bold 14'
+font-time='DejaVu Sans Mono Bold 64'
+
+[org.orrery.sounds]
+login-file='/usr/share/sounds/commodore-solar/login.wav'
+logout-file='/usr/share/sounds/commodore-solar/logout.wav'
+notification-file='/usr/share/sounds/commodore-solar/notification.wav'
+plug-file='/usr/share/sounds/commodore-solar/plug.wav'
+unplug-file='/usr/share/sounds/commodore-solar/unplug.wav'
+switch-file='/usr/share/sounds/commodore-solar/switch.wav'
+tile-file='/usr/share/sounds/commodore-solar/tile.wav'
+
+# the login screen
+[x.dm.slick-greeter]
+background='/usr/share/backgrounds/commodore-solar/neon.png'
+background-color='#0b0820'
+draw-user-backgrounds=false
+draw-grid=false
+theme-name='Commodore-Solar'
+icon-theme-name='Commodore-Solar'
+cursor-theme-name='Commodore-Solar-Cursor'
+font-name='DejaVu Sans Mono Bold 11'
+clock-format='%H:%M  %a %-d %b'
+show-hostname=true

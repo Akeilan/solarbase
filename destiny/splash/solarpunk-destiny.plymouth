@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Solarpunk Destiny
+Description=Dawn on the forest river: the sun rises behind the trees as the computer starts.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/solarpunk-destiny
+ScriptFile=/usr/share/plymouth/themes/solarpunk-destiny/solarpunk-destiny.script

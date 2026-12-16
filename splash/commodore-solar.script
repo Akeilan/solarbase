@@ -1,0 +1,128 @@
+# Commodore Solar boot splash: the sun rises with the boot's progress over a
+# grid that rolls toward you. Drawn for 1920x1080 and scaled to the screen.
+
+W = Window.GetWidth(); H = Window.GetHeight(); X0 = Window.GetX(); Y0 = Window.GetY();
+s = Math.Min(W / 1920, H / 1080);                     # for the things that keep their shape
+hz = Math.Int(H * 0.62);                              # the horizon
+mode = Plymouth.GetMode();
+
+Window.SetBackgroundTopColor(0.04, 0.02, 0.11);
+Window.SetBackgroundBottomColor(0.02, 0.02, 0.07);
+
+sky = Sprite(Image("sky.png").Scale(W, H));
+sky.SetPosition(X0, Y0, -100);
+
+sun_img = Image("sun.png");
+sun_img = sun_img.Scale(sun_img.GetWidth() * s, sun_img.GetHeight() * s);
+sun = Sprite(sun_img);
+sun_x = X0 + W / 2 - sun_img.GetWidth() / 2;
+sun_low = Y0 + hz + 175 * s;                          # (its centre) below: only its glow shows
+sun_high = Y0 + hz - 40 * s;                          # risen: mostly above
+fun place_sun (t) {
+    y = sun_low + (sun_high - sun_low) * t;
+    sun.SetPosition(sun_x, y - sun_img.GetHeight() / 2, -50);
+}
+
+top = Math.Int(24 * H / 1080);                        # the glow drawn above the horizon line
+for (i = 0; i < 12; i++) {
+    n = i; if (n < 10) n = "0" + n;
+    ground_img[i] = Image("ground-" + n + ".png").Scale(W, H - hz + top);
+}
+ground = Sprite(ground_img[0]);
+ground.SetPosition(X0, Y0 + hz - top, -10);
+
+title_img = Image("title.png");
+title_img = title_img.Scale(title_img.GetWidth() * s, title_img.GetHeight() * s);
+title = Sprite(title_img);
+title.SetPosition(X0 + W / 2 - title_img.GetWidth() / 2, Y0 + hz + 60 * s, 10);
+
+track_img = Image("track.png");
+tw = track_img.GetWidth() * s; th = Math.Max(2, track_img.GetHeight() * s);
+track = Sprite(track_img.Scale(tw, th));
+bar_x = X0 + W / 2 - tw / 2; bar_y = Y0 + hz + 175 * s;
+track.SetPosition(bar_x, bar_y, 10);
+fill_img = Image("fill.png");
+fill = Sprite();
+fill.SetPosition(bar_x, bar_y, 11);
+
+shown = 0;                                            # what the sun and line show (eased)
+wanted = 0;
+fun set_fill (t) {
+    w = Math.Int(tw * t);
+    if (w < 1) fill.SetOpacity(0);
+    else { fill.SetImage(fill_img.Scale(w, th)); fill.SetOpacity(1); }
+}
+
+if (mode == "boot" || mode == "resume") place_sun(0); else { place_sun(1); shown = 1; }
+set_fill(shown);
+
+fun progress_cb (duration, progress) { if (progress > wanted) wanted = progress; }
+Plymouth.SetBootProgressFunction(progress_cb);
+
+tick = 0;
+fun refresh_cb () {
+    tick++;
+    if (tick % 3 == 0) ground.SetImage(ground_img[Math.Int(tick / 3) % 12]);
+    if (mode == "shutdown" || mode == "reboot") {
+        if (shown > 0) { shown = shown - 0.004; if (shown < 0) shown = 0; place_sun(shown); }   # it sets
+        return;
+    }
+    if (shown < wanted) {
+        shown = shown + (wanted - shown) * 0.06 + 0.001;
+        if (shown > wanted) shown = wanted;
+        place_sun(shown); set_fill(shown);
+    }
+}
+Plymouth.SetRefreshFunction(refresh_cb);
+
+# --- asking for a password (an encrypted disk) or a question ---
+entry_img = Image("entry.png");
+entry_img = entry_img.Scale(entry_img.GetWidth() * s, entry_img.GetHeight() * s);
+bullet_img = Image("bullet.png");
+bullet_img = bullet_img.Scale(bullet_img.GetWidth() * s, bullet_img.GetHeight() * s);
+entry = Sprite(entry_img); entry.SetOpacity(0);
+ex = X0 + W / 2 - entry_img.GetWidth() / 2; ey = Y0 + hz - 260 * s;
+entry.SetPosition(ex, ey, 100);
+prompt = Sprite(); prompt.SetPosition(ex, ey - 34 * s, 100);
+answer = Sprite(); answer.SetPosition(ex + 14 * s, ey + 13 * s, 101);
+
+fun dialog_off () {
+    entry.SetOpacity(0); prompt.SetOpacity(0); answer.SetOpacity(0);
+    for (i = 0; bullets[i]; i++) bullets[i].SetOpacity(0);
+}
+fun dialog_on (text) {
+    entry.SetOpacity(1);
+    prompt.SetImage(Image.Text(text, 0.78, 0.98, 1)); prompt.SetOpacity(1);
+}
+fun password_cb (text, count) {
+    if (!text) text = "PASSWORD";
+    dialog_on(text);
+    answer.SetOpacity(0);
+    gap = bullet_img.GetWidth() * 1.4;
+    room = Math.Int((entry_img.GetWidth() - 28 * s) / gap);
+    for (i = 0; i < count || bullets[i]; i++) {
+        if (!bullets[i]) bullets[i] = Sprite(bullet_img);
+        bullets[i].SetPosition(ex + 14 * s + (i % room) * gap, ey + entry_img.GetHeight() / 2 - bullet_img.GetHeight() / 2, 101);
+        if (i < count) bullets[i].SetOpacity(1); else bullets[i].SetOpacity(0);
+    }
+}
+fun question_cb (text, typed) {
+    dialog_on(text);
+    answer.SetImage(Image.Text(typed, 0.31, 1, 0.55)); answer.SetOpacity(1);
+}
+Plymouth.SetDisplayPasswordFunction(password_cb);
+Plymouth.SetDisplayQuestionFunction(question_cb);
+Plymouth.SetDisplayNormalFunction(dialog_off);
+
+# --- messages (and updates' progress), under the line ---
+message = Sprite(); message.SetPosition(X0, Y0 + hz + 215 * s, 10);
+fun message_cb (text) {
+    img = Image.Text(text, 0.6, 0.85, 1);
+    message.SetImage(img);
+    message.SetX(X0 + W / 2 - img.GetWidth() / 2);
+}
+Plymouth.SetMessageFunction(message_cb);
+fun update_cb (status) { message_cb(status); }
+Plymouth.SetUpdateStatusFunction(update_cb);
+fun quit_cb () { place_sun(1); set_fill(1); }
+Plymouth.SetQuitFunction(quit_cb);

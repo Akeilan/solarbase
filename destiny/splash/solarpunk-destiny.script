@@ -1,0 +1,130 @@
+# Solarpunk Destiny boot splash: dawn on the forest river. The sun rises behind
+# the trees with the boot's progress, the sky warms and its light spreads on the
+# water. Drawn for 1920x1080 and scaled to the screen.
+
+W = Window.GetWidth(); H = Window.GetHeight(); X0 = Window.GetX(); Y0 = Window.GetY();
+s = Math.Min(W / 1920, H / 1080);
+wl = Math.Int(H * 0.56);                              # the waterline
+mode = Plymouth.GetMode();
+
+Window.SetBackgroundTopColor(0.03, 0.07, 0.12);
+Window.SetBackgroundBottomColor(0.05, 0.16, 0.2);
+
+night = Sprite(Image("sky-night.png").Scale(W, H)); night.SetPosition(X0, Y0, -100);
+dawn = Sprite(Image("sky-dawn.png").Scale(W, H)); dawn.SetPosition(X0, Y0, -99);
+
+sun_img = Image("sun.png");
+sun_img = sun_img.Scale(sun_img.GetWidth() * s, sun_img.GetHeight() * s);
+sun = Sprite(sun_img);
+sun_x = X0 + W / 2 - sun_img.GetWidth() / 2;
+sun_low = Y0 + wl + 140 * s;                          # (its centre) under the water: hidden
+sun_high = Y0 + wl - 170 * s;                         # risen over the trees' line
+
+banks = Sprite(Image("banks.png").Scale(W, H)); banks.SetPosition(X0, Y0, -10);
+
+warm = Sprite(Image("water-glow.png").Scale(W, H - wl)); warm.SetPosition(X0, Y0 + wl, -7);
+
+for (i = 0; i < 8; i++) path_img[i] = Image("path-0" + i + ".png").Scale(360 * s, H - wl);
+path = Sprite(path_img[0]);
+path.SetPosition(X0 + W / 2 - 180 * s, Y0 + wl, -5);
+
+fun place (t) {
+    y = sun_low + (sun_high - sun_low) * t;
+    sun.SetPosition(sun_x, y - sun_img.GetHeight() / 2, -50);
+    dawn.SetOpacity(t);
+    warm.SetOpacity(t);
+    path.SetOpacity(t * t);
+}
+
+title_img = Image("title.png");
+title_img = title_img.Scale(title_img.GetWidth() * s, title_img.GetHeight() * s);
+title = Sprite(title_img);
+title.SetPosition(X0 + W / 2 - title_img.GetWidth() / 2, Y0 + H - 250 * s, 10);
+
+track_img = Image("track.png");
+tw = track_img.GetWidth() * s; th = Math.Max(2, track_img.GetHeight() * s);
+track = Sprite(track_img.Scale(tw, th));
+bar_x = X0 + W / 2 - tw / 2; bar_y = Y0 + H - 130 * s;
+track.SetPosition(bar_x, bar_y, 10);
+fill_img = Image("fill.png");
+fill = Sprite(); fill.SetPosition(bar_x, bar_y, 11);
+fun set_fill (t) {
+    w = Math.Int(tw * t);
+    if (w < 1) fill.SetOpacity(0);
+    else { fill.SetImage(fill_img.Scale(w, th)); fill.SetOpacity(1); }
+}
+
+shown = 0; wanted = 0;
+if (mode == "boot" || mode == "resume") place(0); else { place(1); shown = 1; }
+set_fill(shown);
+
+fun progress_cb (duration, progress) { if (progress > wanted) wanted = progress; }
+Plymouth.SetBootProgressFunction(progress_cb);
+
+tick = 0;
+fun refresh_cb () {
+    tick++;
+    if (tick % 6 == 0) path.SetImage(path_img[Math.Int(tick / 6) % 8]);
+    if (mode == "shutdown" || mode == "reboot") {
+        if (shown > 0) { shown = shown - 0.004; if (shown < 0) shown = 0; place(shown); }   # it sets
+        return;
+    }
+    if (shown < wanted) {
+        shown = shown + (wanted - shown) * 0.06 + 0.001;
+        if (shown > wanted) shown = wanted;
+        place(shown); set_fill(shown);
+    }
+}
+Plymouth.SetRefreshFunction(refresh_cb);
+
+# --- asking for a password (an encrypted disk) or a question ---
+entry_img = Image("entry.png");
+entry_img = entry_img.Scale(entry_img.GetWidth() * s, entry_img.GetHeight() * s);
+bullet_img = Image("bullet.png");
+bullet_img = bullet_img.Scale(bullet_img.GetWidth() * s, bullet_img.GetHeight() * s);
+entry = Sprite(entry_img); entry.SetOpacity(0);
+ex = X0 + W / 2 - entry_img.GetWidth() / 2; ey = Y0 + wl - 380 * s;
+entry.SetPosition(ex, ey, 100);
+prompt = Sprite(); prompt.SetPosition(ex, ey - 34 * s, 100);
+answer = Sprite(); answer.SetPosition(ex + 14 * s, ey + 14 * s, 101);
+
+fun dialog_off () {
+    entry.SetOpacity(0); prompt.SetOpacity(0); answer.SetOpacity(0);
+    for (i = 0; bullets[i]; i++) bullets[i].SetOpacity(0);
+}
+fun dialog_on (text) {
+    entry.SetOpacity(1);
+    prompt.SetImage(Image.Text(text, 0.94, 0.98, 0.92)); prompt.SetOpacity(1);
+}
+fun password_cb (text, count) {
+    if (!text) text = "PASSWORD";
+    dialog_on(text);
+    answer.SetOpacity(0);
+    gap = bullet_img.GetWidth() * 1.4;
+    room = Math.Int((entry_img.GetWidth() - 28 * s) / gap);
+    for (i = 0; i < count || bullets[i]; i++) {
+        if (!bullets[i]) bullets[i] = Sprite(bullet_img);
+        bullets[i].SetPosition(ex + 14 * s + (i % room) * gap, ey + entry_img.GetHeight() / 2 - bullet_img.GetHeight() / 2, 101);
+        if (i < count) bullets[i].SetOpacity(1); else bullets[i].SetOpacity(0);
+    }
+}
+fun question_cb (text, typed) {
+    dialog_on(text);
+    answer.SetImage(Image.Text(typed, 0.51, 0.88, 0.59)); answer.SetOpacity(1);
+}
+Plymouth.SetDisplayPasswordFunction(password_cb);
+Plymouth.SetDisplayQuestionFunction(question_cb);
+Plymouth.SetDisplayNormalFunction(dialog_off);
+
+# --- messages (and updates' progress), under the line ---
+message = Sprite(); message.SetPosition(X0, Y0 + H - 95 * s, 10);
+fun message_cb (text) {
+    img = Image.Text(text, 0.85, 0.92, 0.8);
+    message.SetImage(img);
+    message.SetX(X0 + W / 2 - img.GetWidth() / 2);
+}
+Plymouth.SetMessageFunction(message_cb);
+fun update_cb (status) { message_cb(status); }
+Plymouth.SetUpdateStatusFunction(update_cb);
+fun quit_cb () { place(1); set_fill(1); }
+Plymouth.SetQuitFunction(quit_cb);

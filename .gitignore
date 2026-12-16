@@ -1,1 +1,3 @@
 state/.dconf-now.ini
+build/
+retro-theme/__pycache__/

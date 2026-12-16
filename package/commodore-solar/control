@@ -1,0 +1,17 @@
+Package: commodore-solar
+Version: @VERSION@
+Architecture: all
+Maintainer: Commodore Solar <348769635+Akeilan@users.noreply.github.com>
+Installed-Size: @SIZE@
+Depends: orrery-desktop (>= 0.2.11), plymouth (>= 0.9.5), fontconfig
+Recommends: bibata-cursor-theme | mint-cursor-themes, slick-greeter, initramfs-tools
+Section: x11
+Priority: optional
+Description: Commodore Solar, the retro solarpunk look for the Orrery desktop
+ The default look of the desktop: a night-purple app theme with neon teal and
+ gold, wireframe icons and cursors, an all-capitals mono font, the neon grid
+ background (a picture and a video) and others, desktop sounds, the login
+ screen's look and a boot splash where a striped sun rises over a neon grid.
+ .
+ Each user can still choose other themes in Orrery's Settings; the boot
+ splash is the computer's.

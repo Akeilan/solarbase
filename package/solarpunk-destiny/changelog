@@ -1,0 +1,8 @@
+solarpunk-destiny (0.1.0) noble; urgency=medium
+
+  * The first package: the forest river and solar backgrounds, the system
+    monitor card (now finding this computer's sensors and network itself),
+    Atlas's Radial layout and Solar look as defaults, and a boot splash of
+    dawn on the river.
+
+ -- Commodore Solar <348769635+Akeilan@users.noreply.github.com>  Wed, 16 Dec 2026 19:53:32 +0100

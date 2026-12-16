@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Commodore Solar
+Description=A striped sun rising over a neon grid as the computer starts.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/commodore-solar
+ScriptFile=/usr/share/plymouth/themes/commodore-solar/commodore-solar.script

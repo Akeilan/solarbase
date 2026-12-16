@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    C=/etc/lightdm/slick-greeter.conf
+    if [ -f "$C.before-commodore-solar" ] && [ ! -f "$C" ]; then mv "$C.before-commodore-solar" "$C"; fi
+    if command -v update-initramfs >/dev/null; then update-initramfs -u || true; fi
+fi
+exit 0

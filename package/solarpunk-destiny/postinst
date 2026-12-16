@@ -1,0 +1,9 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+    # the boot splash: above Commodore Solar's (250), so "auto" picks it
+    update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth \
+        /usr/share/plymouth/themes/solarpunk-destiny/solarpunk-destiny.plymouth 260
+    if command -v update-initramfs >/dev/null; then update-initramfs -u; fi
+fi
+exit 0

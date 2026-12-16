@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=System monitor card
+Comment=Solarpunk Destiny's system monitor, top right of the main screen
+Exec=sh -c 'sleep 10; LC_ALL=C exec conky -c /usr/share/solarpunk-destiny/hud/hud.conf'
+OnlyShowIn=Orrery;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
