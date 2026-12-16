@@ -533,7 +533,7 @@ def build():
     SPR["tuft"] = [make_tuft(rng) for _ in range(7)]
     SPR["reeds"] = [make_reeds(rng) for _ in range(4)]
     SPR["rock"] = [make_rock(rng) for _ in range(5)]
-    SPR["over"] = make_overhang(rng)
+    make_overhang(rng)      # no longer drawn (it distracted); kept so the woods below stay the same
     BACK = make_backdrop()
 
     def add(kind, side, off, z0, hm):
@@ -856,15 +856,6 @@ def render(ctx, frame):
         ctx.arc(x, y, r * 3.5, 0, TAU)
         ctx.fill()
 
-    # the branch overhead
-    sway = .018 * math.sin(TAU * 3 * u) + .008 * math.sin(TAU * 7 * u + 2)
-    ctx.save()
-    ctx.translate(-90, -120)
-    ctx.rotate(sway)
-    ctx.scale(.82, .82)
-    ctx.set_source_surface(SPR["over"].surf, 0, 0)
-    ctx.paint()
-    ctx.restore()
     ctx.restore()
 
     vg = cairo.RadialGradient(W / 2, H * .45, H * .35, W / 2, H * .5, H * 1.1)
