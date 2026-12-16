@@ -1,2 +1,0 @@
-# Sites that keep their normal look in Firefox Glass, one domain per line
-# (subdomains included). Change with: firefox-glass except add|remove DOMAIN
