@@ -1,5 +1,5 @@
 #!/bin/bash
-# Prints one value for the satellite-feed HUD. Usage: sensors.sh cpu|igpu|nvme|wifi|gpu
+# Prints one value for the system monitor. Usage: sensors.sh cpu|igpu|nvme|wifi|gpu
 export LC_ALL=C
 case "$1" in
   cpu)  sensors 2>/dev/null | awk '/^Tctl:/{gsub(/[+°C]/,"",$2); printf "%.1f", $2; exit}' ;;
