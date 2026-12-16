@@ -67,7 +67,9 @@ def start_players():
             "mpv", f"--wid={xid}", "--loop-file=inf", "--no-audio", "--no-osc",
             "--no-osd-bar", "--no-input-default-bindings", "--input-vo-keyboard=no",
             "--cursor-autohide=no", "--hwdec=auto-safe", "--panscan=1.0",
-            "--really-quiet", "--no-terminal", video]))
+            "--really-quiet", "--no-terminal",
+            "--stop-screensaver=no",   # (a wallpaper, not a film: the screen may still blank and sleep)
+            video]))
     return False
 
 
