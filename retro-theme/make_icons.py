@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
-"""Build the "Mint-Vision" icon theme: neon wireframe folders and file types (original art).
+"""Build the "Mint-Vision" icon theme: neon wireframe folders, file types, drives and
+devices, dialog, session and emblem icons, and the one-colour symbolic icons for places
+and drives (original art; the rest is in make_icons_more.py).
 
-Inherits Mint-L-Purple for everything not drawn here. Output: ~/.icons/Mint-Vision
+Inherits Mint-L-Purple for everything not drawn here (mostly programs' own icons).
+Output: ~/.icons/Mint-Vision, or the folder given as the first argument.
 """
 import math
 import os
 import shutil
+import sys
 
 import cairo
 
-OUT = os.path.expanduser("~/.icons/Mint-Vision")
+import make_icons_more as more
+
+OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.expanduser("~/.icons/Mint-Vision")
 SIZES = [16, 22, 24, 32, 48, 64, 96, 128, 256]
 
 GOLD = (1.0, 0.85, 0.40)
@@ -338,6 +344,10 @@ def page(cr, n, kind, rgb):
         emblem(cr, kind, n / 2, n * .58, n * (.42 if n >= 32 else .5), rgb, w * .9)
 
 
+CONTEXTS = {"places": "Places", "mimetypes": "MimeTypes", "devices": "Devices", "status": "Status",
+            "actions": "Actions", "emblems": "Emblems"}
+
+
 def render(draw, n, scale):
     px = n * scale
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, px, px)
@@ -360,7 +370,9 @@ def main():
         jobs.append(("places", names, lambda cr, n, f=(kind == "full"): trash(cr, n, f)))
     for (kind, rgb), names in FILE_NAMES.items():
         jobs.append(("mimetypes", names, lambda cr, n, k=kind, c=rgb: page(cr, n, k, c)))
-    for ctx in ("places", "mimetypes"):
+    for ctx, names, draw in more.COLOUR:
+        jobs.append((ctx, names, draw))
+    for ctx in CONTEXTS:
         for n in SIZES:
             for scale in (1, 2):
                 d = f"{ctx}/{n}" + ("@2x" if scale == 2 else "")
@@ -375,13 +387,20 @@ def main():
                 surf.write_to_png(first)
                 for alias in names[1:]:
                     os.symlink(names[0] + ".png", os.path.join(OUT, d, alias + ".png"))
+    os.makedirs(os.path.join(OUT, "symbolic"))
+    for names, sym in more.symbolic_set():
+        with open(os.path.join(OUT, "symbolic", names[0] + ".svg"), "w") as f:
+            f.write(sym.svg())
+        for alias in names[1:]:
+            os.symlink(names[0] + ".svg", os.path.join(OUT, "symbolic", alias + ".svg"))
     with open(os.path.join(OUT, "index.theme"), "w") as f:
         f.write("[Icon Theme]\nName=Mint-Vision\nComment=Neon wireframe folders and files for the retro desktop\n")
         f.write("Inherits=Mint-L-Purple,Mint-L,Adwaita,gnome,hicolor\n")
-        f.write("Directories=" + ",".join(d for d, *_ in dirs) + "\n\n")
+        f.write("Directories=" + ",".join(d for d, *_ in dirs) + ",symbolic\n\n")
         for d, ctx, n, scale in dirs:
             f.write(f"[{d}]\nSize={n}\n" + (f"Scale={scale}\n" if scale == 2 else "") +
-                    f"Context={'Places' if ctx == 'places' else 'MimeTypes'}\nType=Fixed\n\n")
+                    f"Context={CONTEXTS[ctx]}\nType=Fixed\n\n")
+        f.write("[symbolic]\nSize=16\nMinSize=8\nMaxSize=512\nContext=Places\nType=Scalable\n\n")
     # contact sheet for checking
     names = [v[0] for v in FOLDER_NAMES.values()] + [v[0] for v in TRASH_NAMES.values()] + [v[0] for v in FILE_NAMES.values()]
     sheet = cairo.ImageSurface(cairo.FORMAT_RGB24, 10 * 110, ((len(names) + 9) // 10) * 110 + 120)
@@ -398,6 +417,47 @@ def main():
         cr.set_source_surface(img, 20 + j * 70, ((len(names) + 9) // 10) * 110 + 30)
         cr.paint()
     sheet.write_to_png(os.path.join(os.path.dirname(OUT), "Mint-Vision-preview.png"))
+    more_sheet(os.path.join(os.path.dirname(OUT), "Mint-Vision-preview-more.png"))
+
+
+def more_sheet(path):
+    """the new ones at 96, then 48, 24 and 16, and the symbolic ones as GTK tints them"""
+    import gi
+    gi.require_version("Rsvg", "2.0")
+    from gi.repository import Rsvg
+    cols, cell = 12, 110
+    rows = (len(more.COLOUR) + cols - 1) // cols
+    syms = more.symbolic_set()
+    small_rows = (len(more.COLOUR) + 29) // 30
+    sheet = cairo.ImageSurface(cairo.FORMAT_RGB24, cols * cell, rows * cell + small_rows * 70 + 140)
+    cr = cairo.Context(sheet)
+    cr.set_source_rgb(0x40 / 255, 0x31 / 255, 0x8d / 255)
+    cr.paint()
+    for i, (ctx, names, _) in enumerate(more.COLOUR):
+        img = cairo.ImageSurface.create_from_png(os.path.join(OUT, ctx, "96", names[0] + ".png"))
+        cr.set_source_surface(img, (i % cols) * cell + 7, (i // cols) * cell + 7)
+        cr.paint()
+    y0 = rows * cell + 10
+    for i, (ctx, names, _) in enumerate(more.COLOUR):
+        x = (i % 30) * 40 + 10
+        y = y0 + (i // 30) * 70
+        for j, (n, dx) in enumerate(((24, 0), (16, 26))):
+            img = cairo.ImageSurface.create_from_png(os.path.join(OUT, ctx, str(n), names[0] + ".png"))
+            cr.set_source_surface(img, x + (0 if j == 0 else 4), y + (0 if j == 0 else 30))
+            cr.paint()
+    y = y0 + small_rows * 70 + 10
+    for i, (names, _) in enumerate(syms):
+        for j, size in enumerate((16, 32)):
+            h = Rsvg.Handle.new_from_file(os.path.join(OUT, "symbolic", names[0] + ".svg"))
+            m = cairo.ImageSurface(cairo.FORMAT_ARGB32, size, size)
+            mc = cairo.Context(m)
+            mc.scale(size / 16, size / 16)
+            r = Rsvg.Rectangle()
+            r.x, r.y, r.width, r.height = 0, 0, 16, 16
+            h.render_document(mc, r)
+            cr.set_source_rgb(*more.GOLD_HI)
+            cr.mask_surface(m, i * 40 + 10 + (0 if j else 8), y + (0 if j == 0 else 24))
+    sheet.write_to_png(path)
 
 
 if __name__ == "__main__":
