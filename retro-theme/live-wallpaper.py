@@ -23,6 +23,12 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("GdkX11", "3.0")
 from gi.repository import Gdk, GdkX11, Gio, GLib, Gtk  # noqa: F401
 
+# In an Orrery session orrery-wallpaper plays the video itself (one process, pictures and
+# videos alike: Settings › Desktop); this script is for Cinnamon.
+if os.environ.get("XDG_CURRENT_DESKTOP", "").split(":")[0] == "Orrery" and any(
+        os.access(os.path.join(d, "orrery-wallpaper"), os.X_OK) for d in os.environ.get("PATH", "").split(":")):
+    sys.exit(0)
+
 GLib.set_prgname("retro-live-wallpaper")
 
 DIR = os.path.expanduser("~/.local/share/retro-theme")
