@@ -82,11 +82,6 @@ GLYPHS = {
   <path d="M88 50h8a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8v12L82 88H62a8 8 0 0 1-8-8v-2"/>
   <path d="M46 45v-5a6 6 0 0 1 12 0v5" stroke-width="4.5"/>
   <rect x="41" y="45" width="22" height="14" rx="3" stroke-width="4.5"/>"""),
-    # Atlas, the file landscape: blocks standing on a platform, linked to one behind
-    "atlas": (CYAN, """
-  <path d="M22 92l14-12h56l14 12z" stroke-width="5"/>
-  <path d="M40 84V62h12v22M58 84V46h12v38M76 84V68h12v16" stroke-width="5"/>
-  <path d="M64 46V30M50 30h28" stroke-width="4" stroke-opacity=".7"/>"""),
     # games: a game controller
     "games": (MINT, """
   <path d="M40 42h48c12 0 20 10 22 26l2 14c1 10-10 16-17 8l-9-10H42l-9 10c-7 8-18 2-17-8l2-14c2-16 10-26 22-26z"/>
@@ -116,4 +111,10 @@ os.makedirs(OUT, exist_ok=True)
 for name, (colour, glyph) in GLYPHS.items():
     with open(os.path.join(OUT, name + ".svg"), "w") as f:
         f.write(TILE.replace("{c}", colour).replace("{g}", glyph.strip("\n")))
+
+# whole icons, drawn elsewhere: Atlas's own crop circle (Atlas's tools/make_icon.py)
+HERE = os.path.dirname(os.path.abspath(__file__))
+for name, src in {"atlas": "dock-atlas.svg"}.items():
+    with open(os.path.join(HERE, src)) as i, open(os.path.join(OUT, name + ".svg"), "w") as f:
+        f.write(i.read())
 print(OUT)
