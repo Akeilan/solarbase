@@ -8,6 +8,9 @@ last frame flows straight into the first.
 
   make_wallpaper_river.py --still OUT.png [FRAME]
   make_wallpaper_river.py --video OUT.mp4        (pipes to ffmpeg)
+
+Set RIVER_VIEW=back for the same float seen looking back upstream: the
+same river, banks and moment in the loop, for a second screen.
 """
 import math
 import os
@@ -29,6 +32,7 @@ F = 1300.0                # focal length, px
 CAM_H = 1.05              # eye height above the water, m
 HORIZON = H * 0.44
 TAU = 2 * math.pi
+DIR = -1 if os.environ.get("RIVER_VIEW") == "back" else 1   # 1: looking downstream, -1: back upstream
 
 SKY_TOP = (0.30, 0.56, 0.84)
 SKY_LOW = (0.78, 0.88, 0.92)
@@ -60,7 +64,7 @@ def camera(u):
     zc = u * LOOP_M
     xc = river_x(zc) + 0.7 * math.sin(TAU * 2 * u + 0.4)
     ahead = 14.0
-    yaw = math.atan2(river_x(zc + ahead) - xc, ahead)
+    yaw = math.atan2(river_x(zc + DIR * ahead) - xc, DIR * ahead)
     return zc, xc, yaw
 
 
@@ -69,6 +73,13 @@ class View:
         self.u = u
         self.zc, self.xc, self.yaw = camera(u)
         self.cy, self.sy = math.cos(self.yaw), math.sin(self.yaw)
+
+    def rel(self, z0):
+        """How far ahead (the way we look) a world point repeating every LOOP_M lies, and its z."""
+        d = (z0 - self.zc) % LOOP_M
+        if DIR < 0:
+            d = (LOOP_M - d) % LOOP_M
+        return d, self.zc + DIR * d
 
     def proj(self, x, y, zw):
         dx, dz = x - self.xc, zw - self.zc
@@ -480,7 +491,8 @@ def ridge(ctx, rng, ybase, amp, col, lowcol, step=6, scallop=0.0):
 
 
 def make_backdrop():
-    rng = random.Random(7)
+    rng = random.Random(7 if DIR > 0 else 8)
+    sx = BW * .5 - 1100 if DIR > 0 else BW * .5 + 1100     # the sun: ahead-left, so behind-right
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, BW, BH)
     ctx = cairo.Context(s)
     g = cairo.LinearGradient(0, 0, 0, HORIZON)
@@ -489,7 +501,7 @@ def make_backdrop():
     g.add_color_stop_rgb(1, *SKY_LOW)
     ctx.set_source(g)
     ctx.paint()
-    sun = cairo.RadialGradient(BW * .5 - 1100, -260, 40, BW * .5 - 1100, -260, 1300)
+    sun = cairo.RadialGradient(sx, -260, 40, sx, -260, 1300)
     sun.add_color_stop_rgba(0, 1, .98, .88, .85)
     sun.add_color_stop_rgba(.4, 1, .96, .84, .25)
     sun.add_color_stop_rgba(1, 1, .96, .84, 0)
@@ -594,7 +606,7 @@ def edge_pts(v, side, extra, n=140):
     pts = []
     for i in range(n + 1):
         dz = Z_FAR * (1 - i / n) ** 2.2 + .35
-        zw = v.zc + dz
+        zw = v.zc + DIR * dz
         p = v.proj(river_x(zw) + side * (river_half(zw) + extra), 0, zw)
         if p:
             pts.append(p)
@@ -648,10 +660,9 @@ def render(ctx, frame):
 
     # grass patches on the banks
     for side, off, z0, size, col in PATCHES:
-        dz = (z0 - v.zc) % LOOP_M
+        dz, zw = v.rel(z0)
         if dz > Z_FAR * .7 or dz < .5:
             continue
-        zw = v.zc + dz
         p = v.proj(river_x(zw) + side * (river_half(zw) + off), 0, zw)
         if not p or not (-300 < p[0] < W + 300):
             continue
@@ -688,10 +699,9 @@ def render(ctx, frame):
     # which bank things are in view, far to near
     items = []
     for kind, idx, side, off, z0, hm in OBJS:
-        dz = (z0 - v.zc) % LOOP_M
+        dz, zw = v.rel(z0)
         if dz > Z_FAR or dz < .3:
             continue
-        zw = v.zc + dz
         p = v.proj(river_x(zw) + side * (river_half(zw) + off), 0, zw)
         if not p or p[2] < .4:
             continue
@@ -729,10 +739,9 @@ def render(ctx, frame):
     # ripples, glints, floating petals
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     for lat, z0, ln, ph, k in RIPPLES:
-        dz = (z0 - v.zc) % LOOP_M
+        dz, zw = v.rel(z0)
         if dz > 70 or dz < 1.5:
             continue
-        zw = v.zc + dz
         cx = river_x(zw) + lat * river_half(zw)
         ln = min(ln, 140 * dz / F)
         a = v.proj(cx - ln / 2, 0, zw)
@@ -756,10 +765,9 @@ def render(ctx, frame):
         tw = math.sin(TAU * k * u + ph)
         if tw < .55:
             continue
-        dz = (z0 - v.zc) % LOOP_M
+        dz, zw = v.rel(z0)
         if dz > 60 or dz < .6:
             continue
-        zw = v.zc + dz
         p = v.proj(river_x(zw) + lat * river_half(zw), 0, zw)
         if not p:
             continue
@@ -771,10 +779,9 @@ def render(ctx, frame):
         ctx.arc(p[0], p[1], r * 3, 0, TAU)
         ctx.fill()
     for lat, z0, ang, col, size in PETALS:
-        dz = (z0 - v.zc) % LOOP_M
+        dz, zw = v.rel(z0)
         if dz > 45 or dz < 2.5:
             continue
-        zw = v.zc + dz
         p = v.proj(river_x(zw) + lat * river_half(zw), 0, zw)
         if not p:
             continue
@@ -814,10 +821,9 @@ def render(ctx, frame):
 
     # little flowers in the grass
     for side, off, z0, col in FLOWERS:
-        dz = (z0 - v.zc) % LOOP_M
+        dz, zw = v.rel(z0)
         if dz > 30 or dz < .5:
             continue
-        zw = v.zc + dz
         p = v.proj(river_x(zw) + side * (river_half(zw) + off), .05, zw)
         if not p or not (-20 < p[0] < W + 20):
             continue

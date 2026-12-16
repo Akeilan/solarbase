@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Play a looping video as the desktop background on every monitor (X11/Cinnamon).
 
+The main monitor plays wallpaper.mp4. Each other monitor, left to right,
+plays wallpaper-screen2.mp4, wallpaper-screen3.mp4 ... when that file
+exists (the river's view looking back, say), else wallpaper.mp4 too. All
+the players start together, so loops of the same length stay in step.
+
 One borderless desktop-type window per monitor, each with mpv embedded.
 nemo-desktop is restarted afterwards so its icons stack above the video,
 unless Nemo isn't drawing the desktop (org.nemo.desktop show-desktop-icons
@@ -20,11 +25,19 @@ from gi.repository import Gdk, GdkX11, Gio, GLib, Gtk  # noqa: F401
 
 GLib.set_prgname("retro-live-wallpaper")
 
-VIDEO = os.path.expanduser("~/.local/share/retro-theme/wallpaper.mp4")
+DIR = os.path.expanduser("~/.local/share/retro-theme")
+VIDEO = os.path.join(DIR, "wallpaper.mp4")
 procs = []
+players = []        # (drawing area, video), started together once every window is up
 
 
-def make_window(geom):
+def video_for(n):
+    """The movie for the n-th other monitor (n = 2, 3, ...), or the main one's."""
+    v = os.path.join(DIR, f"wallpaper-screen{n}.mp4")
+    return v if os.path.exists(v) else VIDEO
+
+
+def make_window(geom, video):
     win = Gtk.Window(type=Gtk.WindowType.TOPLEVEL)
     win.set_title("retro-live-wallpaper")
     win.set_wmclass("retro-live-wallpaper", "retro-live-wallpaper")
@@ -43,16 +56,19 @@ def make_window(geom):
     win.move(geom.x, geom.y)
     win.resize(geom.width, geom.height)
 
-    def start_mpv():
+    players.append((area, video))
+    return win
+
+
+def start_players():
+    for area, video in players:
         xid = area.get_window().get_xid()
         procs.append(subprocess.Popen([
             "mpv", f"--wid={xid}", "--loop-file=inf", "--no-audio", "--no-osc",
             "--no-osd-bar", "--no-input-default-bindings", "--input-vo-keyboard=no",
             "--cursor-autohide=no", "--hwdec=auto-safe", "--panscan=1.0",
-            "--really-quiet", "--no-terminal", VIDEO]))
-        return False
-    GLib.timeout_add(300, start_mpv)
-    return win
+            "--really-quiet", "--no-terminal", video]))
+    return False
 
 
 def nemo_draws_desktop():
@@ -83,8 +99,12 @@ def main():
     if not os.path.exists(VIDEO):
         sys.exit(f"missing {VIDEO}")
     display = Gdk.Display.get_default()
-    wins = [make_window(display.get_monitor(i).get_geometry())
-            for i in range(display.get_n_monitors())]
+    mons = [display.get_monitor(i) for i in range(display.get_n_monitors())]
+    main_mon = display.get_primary_monitor() or mons[0]
+    others = sorted((m for m in mons if m != main_mon), key=lambda m: m.get_geometry().x)
+    wins = [make_window(main_mon.get_geometry(), VIDEO)]
+    wins += [make_window(m.get_geometry(), video_for(k + 2)) for k, m in enumerate(others)]
+    GLib.timeout_add(300, start_players)
     GLib.timeout_add(1500, restart_nemo_desktop)
 
     def lower_all():
