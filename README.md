@@ -29,6 +29,10 @@ skip those.
 | Cairo-Dock theme, window-list applet, lock-screen glow, autostarts | `~/.config/...` | `state/files/` |
 | cool-retro-term profile, Chordamp skin, Teams theme setting and tray icon | app settings | `state/files/` |
 | App UI branches: Nemo, terminal, Cinnamon, Teams, Whatsie, Signal | `~/src/mint-vision-ui` | commit in `state/ui-branches-commit` |
+
+`retro-theme/backup/` and `state/` hold one computer's own settings and the
+desktop as it was there, so they're kept beside the repository but not in it
+(see `.gitignore`); `on`, `off` and `save` use them where they exist.
 | Claude app look (a mod) | | `claude-mod/retro-vision` |
 | Firefox Glass: see-through web pages over the blurred desktop | menu entry; profile in `~/.local/share/mint-vision-firefox` | `firefox-glass/` |
 

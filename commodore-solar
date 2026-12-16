@@ -117,7 +117,7 @@ cmd_status() {
   printf '  dock/HUD/wallpaper  %s\n' "$(for p in cairo-dock conky; do pgrep -x $p >/dev/null && printf '%s ' $p; done; pgrep -f '^(/usr/bin/)?python3 [^ ]*/retro-theme/live-wallpaper[.]py' >/dev/null && printf 'live-wallpaper')"
   for p in nemo gnome-terminal cinnamon; do printf '  %-14s %s\n' "$p" "$(dpkg-query -W -f='${Version}' $p 2>/dev/null)"; done
   for a in "${APPS[@]}"; do printf '  %-14s %s\n' "${a##*.}" "$([ -L "$HOME/.local/share/applications/$a.desktop" ] && echo 'UI branch' || echo stock)"; done
-  printf '  Firefox Glass  %s\n' "$([ -L "$HOME/.local/share/applications/firefox-glass.desktop" ] && echo 'in menu' || echo off)"
+  printf '  Firefox Glass  %s\n' "$([ -f "$HOME/.local/share/applications/firefox-glass.desktop" ] && echo 'in menu' || echo off)"
   printf '  update watcher %s\n' "$(systemctl --user is-enabled mint-vision-ui-watch.path 2>/dev/null)"
   printf '  login screen   %s\n' "$(grep -q Mint-Vision /etc/lightdm/slick-greeter.conf 2>/dev/null && echo themed || echo stock)"
 }
@@ -174,7 +174,8 @@ cmd_on() {
     d=$(ls "$UI"/*/launcher/"$a.desktop" 2>/dev/null | head -1)
     [ -n "$d" ] && ln -sfn "$d" "$HOME/.local/share/applications/$a.desktop"
   done
-  ln -sfn "$PKG/firefox-glass/firefox-glass.desktop" "$HOME/.local/share/applications/firefox-glass.desktop"
+  rm -f "$HOME/.local/share/applications/firefox-glass.desktop"   # (its paths are this folder's)
+  sed "s|@PKG@|$PKG|g" "$PKG/firefox-glass/firefox-glass.desktop" > "$HOME/.local/share/applications/firefox-glass.desktop"
   set_browser com.brave.Browser.desktop   # (Firefox Glass stays in the menu; its see-through pages got in the way)
   if [ -f "$TEAMS_CFG" ] && [ -f "$F/teams/config.json" ]; then
     python3 -I "$PKG/tools/jsonkey.py" "$TEAMS_CFG" set appearance "$(python3 -I "$PKG/tools/jsonkey.py" "$F/teams/config.json" get appearance)"
