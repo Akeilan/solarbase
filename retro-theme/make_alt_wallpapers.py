@@ -137,7 +137,7 @@ def screen64(ctx):
     ctx.fill()
     ctx.select_font_face("DejaVu Sans Mono", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
     ctx.set_font_size(44)
-    lines = ["", "    **** MINT VISION BASIC V3 ****", "", " 64K RAM SYSTEM  38911 BASIC BYTES FREE", "", "READY."]
+    lines = ["", "     **** SOLARBASE BASIC V3 ****", "", " 64K RAM SYSTEM  38911 BASIC BYTES FREE", "", "READY."]
     for i, t in enumerate(lines):
         for blur, a in ((6, .08), (3, .18), (0, 1)):
             ctx.set_source_rgba(.65, .62, 1, a)
