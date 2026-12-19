@@ -28,7 +28,7 @@ skip those.
 | Desktop settings (theme names, wallpaper, sounds, screensaver, fonts, panel, terminal profile) | dconf | `state/dconf/on.ini` (`off.ini`, `off-reset.txt` for `off`) |
 | Cairo-Dock theme, window-list applet, lock-screen glow, autostarts | `~/.config/...` | `state/files/` |
 | cool-retro-term profile, Chordamp skin, Teams theme setting and tray icon | app settings | `state/files/` |
-| App UI branches: Nemo, terminal, Cinnamon, Teams, Whatsie, Signal | `~/src/mint-vision-ui` | commit in `state/ui-branches-commit` |
+| App UI branches: terminal, Teams, Whatsie, Signal (Nemo and Cinnamon were removed from the system) | `~/src/mint-vision-ui` | commit in `state/ui-branches-commit` |
 
 `retro-theme/backup/` and `state/` hold one computer's own settings and the
 desktop as it was there, so they're kept beside the repository but not in it
@@ -39,15 +39,14 @@ desktop as it was there, so they're kept beside the repository but not in it
 
 - **Your account:** settings, autostarts (dock, HUD, live wallpaper), shell
   banner, app settings, and the Teams/Whatsie/Signal launchers (UI branch or stock).
-- **System (password):** Nemo and gnome-terminal swap between the SolarBase
-  builds and stock Mint; the login screen between themed and stock.
-- **Not switched:** the Cinnamon UI branch stays installed in both modes. It only
-  adds blur for windows that ask for it and fixes a crash; with stock apps
-  nothing asks. The theme files also stay installed, just unused.
+- **System (password):** gnome-terminal swaps between the SolarBase build and
+  stock; the login screen between themed and stock. (Nemo and Cinnamon are gone:
+  Atlas is the file manager and Orrery the desktop.)
+- **Not switched:** the theme files stay installed, just unused.
 - **Manual:** Brave's theme (Settings > Appearance) and the Claude app mod.
 
-The update watcher for the UI branches is turned off with the theme, so stock
-Nemo and terminal don't get flagged for rebuilding while you try other themes.
+The update watcher for the UI branches is turned off with the theme, so the stock
+terminal doesn't get flagged for rebuilding while you try other themes.
 
 ## The packages: `solarbase` and `solarpunk-destiny`
 

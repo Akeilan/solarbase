@@ -115,7 +115,7 @@ cmd_status() {
   echo "SolarBase is $(cur_mode)."
   printf '  desktop theme  %s\n' "$(look_name)"
   printf '  dock/HUD/wallpaper  %s\n' "$(for p in cairo-dock conky; do pgrep -x $p >/dev/null && printf '%s ' $p; done; pgrep -f '^(/usr/bin/)?python3 [^ ]*/retro-theme/live-wallpaper[.]py' >/dev/null && printf 'live-wallpaper')"
-  for p in nemo gnome-terminal cinnamon; do printf '  %-14s %s\n' "$p" "$(dpkg-query -W -f='${Version}' $p 2>/dev/null)"; done
+  for p in gnome-terminal; do printf '  %-14s %s\n' "$p" "$(dpkg-query -W -f='${Version}' $p 2>/dev/null)"; done
   for a in "${APPS[@]}"; do printf '  %-14s %s\n' "${a##*.}" "$([ -L "$HOME/.local/share/applications/$a.desktop" ] && echo 'UI branch' || echo stock)"; done
   printf '  update watcher %s\n' "$(systemctl --user is-enabled mint-vision-ui-watch.path 2>/dev/null)"
   printf '  login screen   %s\n' "$(grep -q SolarBase /etc/lightdm/slick-greeter.conf 2>/dev/null && echo themed || echo stock)"
@@ -149,9 +149,9 @@ cmd_off() {
   dbus-send --session --dest=org.Cinnamon --type=method_call /org/Cinnamon org.Cinnamon.ReloadXlet string:grouped-window-list@cinnamon.org string:APPLET 2>/dev/null
   say "Your account is back to the pre-theme look."
 
-  [ "${1:-}" = --no-system ] && { warn "Skipped: stock Nemo/terminal packages and the login screen (run without --no-system)."; return; }
-  say "Now the parts that need your password: stock Nemo and terminal, stock login screen."
-  "$UI/tools/deb-restore-stock.sh" nemo terminal
+  [ "${1:-}" = --no-system ] && { warn "Skipped: the stock terminal package and the login screen (run without --no-system)."; return; }
+  say "Now the parts that need your password: stock terminal, stock login screen."
+  "$UI/tools/deb-restore-stock.sh" terminal
   sudo bash "$PKG/retro-theme/install-login-theme.sh" --undo
   finish_note
 }
@@ -183,18 +183,18 @@ cmd_on() {
   stop_extras; start_extras
   say "Your account has the SolarBase look again."
 
-  [ "${1:-}" = --no-system ] && { warn "Skipped: SolarBase Nemo/terminal packages and the login screen (run without --no-system)."; return; }
-  say "Now the parts that need your password: SolarBase Nemo and terminal, themed login screen."
-  for app in nemo terminal; do
+  [ "${1:-}" = --no-system ] && { warn "Skipped: the SolarBase terminal package and the login screen (run without --no-system)."; return; }
+  say "Now the parts that need your password: SolarBase terminal, themed login screen."
+  for app in terminal; do
     ls "$HOME/.local/share/mint-vision-ui/debs/$app/"*.deb >/dev/null 2>&1 || "$UI/tools/deb-build.sh" "$app"
   done
-  "$UI/tools/deb-install.sh" nemo terminal
+  "$UI/tools/deb-install.sh" terminal
   sudo bash "$PKG/retro-theme/install-login-theme.sh"
   finish_note
 }
 
 finish_note() {
-  say "Done. Restart open Teams, Whatsie, Signal, Nemo windows and terminals to pick up the change;"
+  say "Done. Restart open Teams, Whatsie, Signal and terminals to pick up the change;"
   say "logging out and back in refreshes everything at once."
   warn "Two manual bits: Brave's theme (Settings > Appearance: reset, or load $PKG/retro-theme/brave-theme)"
   warn "and the Claude app look (claude-mod/, ask Claude to load it)."
