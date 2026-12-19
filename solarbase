@@ -13,7 +13,7 @@
 # Everything here was made for this desktop; no third-party artwork.
 set -uo pipefail
 PKG="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
-UI="$HOME/src/mint-vision-ui"          # the app UI branches (separate repo)
+UI="$HOME/src/solarbase-ui"          # the app UI branches (separate repo)
 S="$PKG/state"
 F="$S/files"
 RT="$HOME/.local/share/retro-theme"
@@ -41,7 +41,7 @@ $HOME/.config/cairo-dock/current_theme/|state/files/cairo-dock/current_theme/
 $HOME/.config/gtk-3.0/gtk.css|state/files/gtk.css
 EOF
   for a in "${AUTOSTART[@]}"; do echo "$HOME/.config/autostart/$a|state/files/autostart/$a"; done
-  echo "$(dirname "$TEAMS_CFG")/mint-vision-icon.png|state/files/teams/mint-vision-icon.png"
+  echo "$(dirname "$TEAMS_CFG")/solarbase-icon.png|state/files/teams/solarbase-icon.png"
 }
 
 copy() {  # copy SRC DST, directories mirrored
@@ -114,7 +114,7 @@ cmd_status() {
   printf '  dock/HUD/wallpaper  %s\n' "$(for p in cairo-dock conky; do pgrep -x $p >/dev/null && printf '%s ' $p; done; pgrep -f '^(/usr/bin/)?python3 [^ ]*/retro-theme/live-wallpaper[.]py' >/dev/null && printf 'live-wallpaper')"
   for p in gnome-terminal; do printf '  %-14s %s\n' "$p" "$(dpkg-query -W -f='${Version}' $p 2>/dev/null)"; done
   for a in "${APPS[@]}"; do printf '  %-14s %s\n' "${a##*.}" "$([ -L "$HOME/.local/share/applications/$a.desktop" ] && echo 'UI branch' || echo stock)"; done
-  printf '  update watcher %s\n' "$(systemctl --user is-enabled mint-vision-ui-watch.path 2>/dev/null)"
+  printf '  update watcher %s\n' "$(systemctl --user is-enabled solarbase-ui-watch.path 2>/dev/null)"
   printf '  login screen   %s\n' "$(grep -q SolarBase /etc/lightdm/slick-greeter.conf 2>/dev/null && echo themed || echo stock)"
 }
 
@@ -141,7 +141,7 @@ cmd_off() {
   done
   [ -f "$TEAMS_CFG" ] && { python3 -I "$PKG/tools/jsonkey.py" "$TEAMS_CFG" del appearance.cssName; python3 -I "$PKG/tools/jsonkey.py" "$TEAMS_CFG" del tray.icon; }
   update-desktop-database "$HOME/.local/share/applications" 2>/dev/null
-  systemctl --user disable --now mint-vision-ui-watch.path >/dev/null 2>&1
+  systemctl --user disable --now solarbase-ui-watch.path >/dev/null 2>&1
   say "Your account is back to the pre-theme look."
 
   [ "${1:-}" = --no-system ] && { warn "Skipped: the stock terminal package and the login screen (run without --no-system)."; return; }
@@ -172,15 +172,15 @@ cmd_on() {
     python3 -I "$PKG/tools/jsonkey.py" "$TEAMS_CFG" set tray "$(python3 -I "$PKG/tools/jsonkey.py" "$F/teams/config.json" get tray)"
   fi
   update-desktop-database "$HOME/.local/share/applications" 2>/dev/null
-  systemctl --user link "$UI/systemd/mint-vision-ui-watch.service" "$UI/systemd/mint-vision-ui-watch.path" >/dev/null 2>&1
-  systemctl --user enable --now mint-vision-ui-watch.path >/dev/null 2>&1
+  systemctl --user link "$UI/systemd/solarbase-ui-watch.service" "$UI/systemd/solarbase-ui-watch.path" >/dev/null 2>&1
+  systemctl --user enable --now solarbase-ui-watch.path >/dev/null 2>&1
   stop_extras; start_extras
   say "Your account has the SolarBase look again."
 
   [ "${1:-}" = --no-system ] && { warn "Skipped: the SolarBase terminal package and the login screen (run without --no-system)."; return; }
   say "Now the parts that need your password: SolarBase terminal, themed login screen."
   for app in terminal; do
-    ls "$HOME/.local/share/mint-vision-ui/debs/$app/"*.deb >/dev/null 2>&1 || "$UI/tools/deb-build.sh" "$app"
+    ls "$HOME/.local/share/solarbase-ui/debs/$app/"*.deb >/dev/null 2>&1 || "$UI/tools/deb-build.sh" "$app"
   done
   "$UI/tools/deb-install.sh" terminal
   sudo bash "$PKG/retro-theme/install-login-theme.sh"

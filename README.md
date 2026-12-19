@@ -30,7 +30,7 @@ skip those.
 | Desktop settings (theme names, wallpaper, sounds, screensaver, fonts, panel, terminal profile) | dconf | `state/dconf/on.ini` (`off.ini`, `off-reset.txt` for `off`) |
 | Cairo-Dock theme, window-list applet, lock-screen glow, autostarts | `~/.config/...` | `state/files/` |
 | cool-retro-term profile, Chordamp skin, Teams theme setting and tray icon | app settings | `state/files/` |
-| App UI branches: terminal, Teams, Whatsie, Signal (Nemo and Cinnamon were removed from the system) | `~/src/mint-vision-ui` | commit in `state/ui-branches-commit` |
+| App UI branches (SolarBase UI, formerly Mint Vision UI): terminal, Teams, Whatsie, Signal | `~/src/solarbase-ui` | commit in `state/ui-branches-commit` |
 
 `retro-theme/backup/` and `state/` hold one computer's own settings and the
 desktop as it was there, so they're kept beside the repository but not in it
