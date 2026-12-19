@@ -23,7 +23,6 @@ APPS=(com.github.IsmaelMartinez.teams_for_linux com.ktechpit.whatsie org.signal.
 TEAMS_CFG="$HOME/.var/app/com.github.IsmaelMartinez.teams_for_linux/config/teams-for-linux/config.json"
 CHORD_CFG="$HOME/.config/folio-chord/settings.json"
 CRT_DB_DIR="$HOME/.local/share/cool-retro-term/cool-retro-term/QML/OfflineStorage/Databases"
-GWL="$HOME/.config/cinnamon/spices/grouped-window-list@cinnamon.org/2.json"
 BANNER='[ -f ~/.local/share/retro-theme/banner.sh ] && . ~/.local/share/retro-theme/banner.sh'
 
 say() { printf '\033[1;32m%s\033[0m\n' "$*"; }
@@ -40,7 +39,6 @@ $HOME/.local/share/fonts/SolarBaseMono-Bold.ttf|fonts/SolarBaseMono-Bold.ttf
 $HOME/.local/share/folio-chord/skins/SolarBase.wsz|state/files/chordamp/SolarBase.wsz
 $HOME/.config/cairo-dock/current_theme/|state/files/cairo-dock/current_theme/
 $HOME/.config/gtk-3.0/gtk.css|state/files/gtk.css
-$GWL|state/files/grouped-window-list-2.json
 EOF
   for a in "${AUTOSTART[@]}"; do echo "$HOME/.config/autostart/$a|state/files/autostart/$a"; done
   echo "$(dirname "$TEAMS_CFG")/mint-vision-icon.png|state/files/teams/mint-vision-icon.png"
@@ -102,9 +100,8 @@ cmd_save() {
 
 in_orrery() { case ":$XDG_CURRENT_DESKTOP:" in *:Orrery:*) return 0;; esac; return 1; }
 
-look_name() {   # the session's own setting: Orrery's GTK theme in Orrery, Cinnamon's desktop theme else
-  if in_orrery; then gsettings get org.orrery.desktop.interface gtk-theme 2>/dev/null
-  else gsettings get org.cinnamon.theme name 2>/dev/null; fi
+look_name() {   # the session's own setting: Orrery's GTK theme
+  gsettings get org.orrery.desktop.interface gtk-theme 2>/dev/null
 }
 
 cur_mode() {
@@ -131,7 +128,6 @@ cmd_off() {
   while read -r k; do [ -n "$k" ] && dconf reset "$k"; done < "$S/dconf/off-reset.txt"
   # files the theme owns
   cmp -s "$HOME/.config/gtk-3.0/gtk.css" "$F/gtk.css" && rm -f "$HOME/.config/gtk-3.0/gtk.css"
-  [ -f "$PRE/gwl-2.json" ] && cp "$PRE/gwl-2.json" "$GWL"
   db=$(crt_db); [ -n "$db" ] && [ -f "$PRE/cool-retro-term-default.sqlite" ] && cp "$PRE/cool-retro-term-default.sqlite" "$db"
   if [ -f "$CHORD_CFG" ]; then
     old=$(python3 -I "$PKG/tools/jsonkey.py" "$PRE/folio-chord-settings.json" get skin)
@@ -146,7 +142,6 @@ cmd_off() {
   [ -f "$TEAMS_CFG" ] && { python3 -I "$PKG/tools/jsonkey.py" "$TEAMS_CFG" del appearance.cssName; python3 -I "$PKG/tools/jsonkey.py" "$TEAMS_CFG" del tray.icon; }
   update-desktop-database "$HOME/.local/share/applications" 2>/dev/null
   systemctl --user disable --now mint-vision-ui-watch.path >/dev/null 2>&1
-  dbus-send --session --dest=org.Cinnamon --type=method_call /org/Cinnamon org.Cinnamon.ReloadXlet string:grouped-window-list@cinnamon.org string:APPLET 2>/dev/null
   say "Your account is back to the pre-theme look."
 
   [ "${1:-}" = --no-system ] && { warn "Skipped: the stock terminal package and the login screen (run without --no-system)."; return; }
@@ -179,7 +174,6 @@ cmd_on() {
   update-desktop-database "$HOME/.local/share/applications" 2>/dev/null
   systemctl --user link "$UI/systemd/mint-vision-ui-watch.service" "$UI/systemd/mint-vision-ui-watch.path" >/dev/null 2>&1
   systemctl --user enable --now mint-vision-ui-watch.path >/dev/null 2>&1
-  dbus-send --session --dest=org.Cinnamon --type=method_call /org/Cinnamon org.Cinnamon.ReloadXlet string:grouped-window-list@cinnamon.org string:APPLET 2>/dev/null
   stop_extras; start_extras
   say "Your account has the SolarBase look again."
 
