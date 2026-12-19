@@ -20,9 +20,9 @@ skip those.
 
 | Piece | Where it lives when on | In this package |
 | --- | --- | --- |
-| Desktop theme "Mint-Vision" (GTK, Cinnamon, window borders) | `~/.themes/Mint-Vision` | `themes/` |
-| Icons and cursors | `~/.icons/Mint-Vision`, `~/.icons/Mint-Vision-Cursor` | `icons/` |
-| All-capitals mono font | `~/.local/share/fonts/MintVisionMono-Bold.ttf` | `fonts/` |
+| Desktop theme "SolarBase" (GTK, Cinnamon, window borders) | `~/.themes/SolarBase` | `themes/` |
+| Icons and cursors | `~/.icons/SolarBase`, `~/.icons/SolarBase-Cursor` | `icons/` |
+| All-capitals mono font | `~/.local/share/fonts/SolarBaseMono-Bold.ttf` | `fonts/` |
 | Wallpapers, live wallpaper, sounds, HUD, generators, login theme, Brave theme, banner | `~/.local/share/retro-theme` | `retro-theme/` |
 | The desktop as it was before the theme (used by `off`) | | `retro-theme/backup/` |
 | Desktop settings (theme names, wallpaper, sounds, screensaver, fonts, panel, terminal profile) | dconf | `state/dconf/on.ini` (`off.ini`, `off-reset.txt` for `off`) |
@@ -39,7 +39,7 @@ desktop as it was there, so they're kept beside the repository but not in it
 
 - **Your account:** settings, autostarts (dock, HUD, live wallpaper), shell
   banner, app settings, and the Teams/Whatsie/Signal launchers (UI branch or stock).
-- **System (password):** Nemo and gnome-terminal swap between the Mint Vision
+- **System (password):** Nemo and gnome-terminal swap between the SolarBase
   builds and stock Mint; the login screen between themed and stock.
 - **Not switched:** the Cinnamon UI branch stays installed in both modes. It only
   adds blur for windows that ask for it and fixes a crash; with stock apps

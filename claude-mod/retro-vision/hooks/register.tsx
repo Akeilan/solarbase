@@ -3,7 +3,7 @@ import type { Register, ThemeSetArgs } from 'claude-code'
 import { makeColors } from './make-colors.js'
 
 // Retro Vision: deep navy-purple surfaces, C64 blue bubbles, neon accents.
-// Made for dark mode, to match the Mint Vision desktop.
+// Made for dark mode, to match the SolarBase desktop.
 const { theme, problems } = makeColors({
   label: 'Retro Vision',
   only: 'dark',

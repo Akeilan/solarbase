@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the "Mint-Vision" icon theme: neon wireframe folders, file types, drives and
+"""Build the "SolarBase" icon theme: neon wireframe folders, file types, drives and
 devices, dialog, session and emblem icons, and the one-colour symbolic icons for places
 and drives (original art; the rest is in make_icons_more.py).
 
 Inherits Mint-L-Purple for everything not drawn here (mostly programs' own icons).
-Output: ~/.icons/Mint-Vision, or the folder given as the first argument.
+Output: ~/.icons/SolarBase, or the folder given as the first argument.
 """
 import math
 import os
@@ -15,7 +15,7 @@ import cairo
 
 import make_icons_more as more
 
-OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.expanduser("~/.icons/Mint-Vision")
+OUT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.expanduser("~/.icons/SolarBase")
 SIZES = [16, 22, 24, 32, 48, 64, 96, 128, 256]
 
 GOLD = (1.0, 0.85, 0.40)
@@ -394,7 +394,7 @@ def main():
         for alias in names[1:]:
             os.symlink(names[0] + ".svg", os.path.join(OUT, "symbolic", alias + ".svg"))
     with open(os.path.join(OUT, "index.theme"), "w") as f:
-        f.write("[Icon Theme]\nName=Mint-Vision\nComment=Neon wireframe folders and files for the retro desktop\n")
+        f.write("[Icon Theme]\nName=SolarBase\nComment=Neon wireframe folders and files for the retro desktop\n")
         f.write("Inherits=Mint-L-Purple,Mint-L,Adwaita,gnome,hicolor\n")
         f.write("Directories=" + ",".join(d for d, *_ in dirs) + ",symbolic\n\n")
         for d, ctx, n, scale in dirs:
@@ -416,8 +416,8 @@ def main():
         img = cairo.ImageSurface.create_from_png(os.path.join(OUT, "places", str(n), "folder.png"))
         cr.set_source_surface(img, 20 + j * 70, ((len(names) + 9) // 10) * 110 + 30)
         cr.paint()
-    sheet.write_to_png(os.path.join(os.path.dirname(OUT), "Mint-Vision-preview.png"))
-    more_sheet(os.path.join(os.path.dirname(OUT), "Mint-Vision-preview-more.png"))
+    sheet.write_to_png(os.path.join(os.path.dirname(OUT), "SolarBase-preview.png"))
+    more_sheet(os.path.join(os.path.dirname(OUT), "SolarBase-preview-more.png"))
 
 
 def more_sheet(path):

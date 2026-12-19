@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'splash')
-FONT = os.path.join(HERE, '..', 'fonts', 'MintVisionMono-Bold.ttf')
+FONT = os.path.join(HERE, '..', 'fonts', 'SolarBaseMono-Bold.ttf')
 W, H = 1920, 1080
 WL = int(H * 0.56)                       # the waterline (the script uses 0.56 too)
 GOLD = (255, 205, 110)

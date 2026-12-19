@@ -1,8 +1,8 @@
 {
  "manifest_version": 3,
- "name": "Mint Vision",
+ "name": "SolarBase",
  "version": "1.0",
- "description": "Retro-futurist night purple with neon teal and gold (matches the Mint Vision desktop).",
+ "description": "Retro-futurist night purple with neon teal and gold (matches the SolarBase desktop).",
  "theme": {
   "images": {
    "theme_frame": "images/frame.png",

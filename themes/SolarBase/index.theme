@@ -1,12 +1,12 @@
 [Desktop Entry]
 Type=X-GNOME-Metatheme
-Name=Mint-Vision
+Name=SolarBase
 Comment=Retro-futurist night purple with neon teal and gold
 Encoding=UTF-8
 
 [X-GNOME-Metatheme]
-GtkTheme=Mint-Vision
-MetacityTheme=Mint-Vision
-IconTheme=Mint-Vision
-CursorTheme=Mint-Vision-Cursor
+GtkTheme=SolarBase
+MetacityTheme=SolarBase
+IconTheme=SolarBase
+CursorTheme=SolarBase-Cursor
 ButtonLayout=:minimize,maximize,close

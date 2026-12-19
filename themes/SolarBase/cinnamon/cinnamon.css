@@ -1935,7 +1935,7 @@ On-Screen Keyboard (<= Cinnamon 6.4)
   -arrow-rise: 10px;
   -boxpointer-gap: 5px; }
 
-/* ===================== Mint Vision overrides ===================== */
+/* ===================== SolarBase overrides ===================== */
 /* panel: translucent night glass with a teal horizon line */
 .panel-top, .panel-bottom, .panel-left, .panel-right {
   background-color: rgba(11, 8, 32, 0.78);
@@ -1944,7 +1944,7 @@ On-Screen Keyboard (<= Cinnamon 6.4)
 }
 .panel-top { border-bottom: 1px solid rgba(51, 242, 191, 0.55); box-shadow: 0 1px 6px rgba(51, 242, 191, 0.18); }
 .panel-bottom { border-top: 1px solid rgba(51, 242, 191, 0.55); }
-#panel { font-family: "Mint Vision Mono", "DejaVu Sans Mono"; }
+#panel { font-family: "SolarBase Mono", "DejaVu Sans Mono"; }
 
 /* menus and popups */
 .menu, .popup-combo-menu {
@@ -1984,7 +1984,7 @@ On-Screen Keyboard (<= Cinnamon 6.4)
   font-family: "DejaVu Sans Mono";
 }
 #menu-search-entry:focus { border-color: #33f2bf; }
-.menu-selected-app-title { color: #ffd966; font-family: "Mint Vision Mono", "DejaVu Sans Mono"; }
+.menu-selected-app-title { color: #ffd966; font-family: "SolarBase Mono", "DejaVu Sans Mono"; }
 .menu-selected-app-description { color: #a69ee0; }
 
 /* notifications */
@@ -2020,7 +2020,7 @@ On-Screen Keyboard (<= Cinnamon 6.4)
   border: 1px solid #33f2bf;
   color: #ffffff;
 }
-.calendar-month-label, .calendar-today-day-label { color: #ffd966; font-family: "Mint Vision Mono", "DejaVu Sans Mono"; }
+.calendar-month-label, .calendar-today-day-label { color: #ffd966; font-family: "SolarBase Mono", "DejaVu Sans Mono"; }
 .calendar-today-date-label { color: #33f2bf; }
 
 /* tooltips and on-screen displays */

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the "Mint-Vision" desktop theme in ~/.themes from Linux Mint's Mint-L-Dark-Purple.
+"""Builds the "SolarBase" desktop theme in ~/.themes from Linux Mint's Mint-L-Dark-Purple.
 
 - gtk-3.0: every app (and window frames). Mint's greys are remapped onto the night-purple
   ramp of the wallpaper, purples onto a C64 blue-violet accent, then neon overrides are added:
@@ -8,7 +8,7 @@
   glass with teal edges, a neon-green bar on the hovered menu row, gold headings.
 - gtk-2.0 links to Mint's (only a few old apps use it).
 
-Run again to rebuild; it only writes inside ~/.themes/Mint-Vision.
+Run again to rebuild; it only writes inside ~/.themes/SolarBase.
 """
 import colorsys
 import math
@@ -19,7 +19,7 @@ import shutil
 import cairo
 
 SRC = "/usr/share/themes/Mint-L-Dark-Purple"
-OUT = os.path.expanduser("~/.themes/Mint-Vision")
+OUT = os.path.expanduser("~/.themes/SolarBase")
 
 # night-purple ramp: (grey lightness in, colour out)
 RAMP = [
@@ -123,7 +123,7 @@ def make_buttons(assets):
 
 
 GTK_OVERRIDES = f"""
-/* ===================== Mint Vision overrides ===================== */
+/* ===================== SolarBase overrides ===================== */
 @define-color retro_teal {TEAL};
 @define-color retro_gold {GOLD};
 @define-color retro_green {GREEN};
@@ -144,7 +144,7 @@ headerbar:backdrop, .titlebar:not(headerbar):backdrop {{
   box-shadow: none;
 }}
 headerbar .title, .titlebar .title, .titlebar.default-decoration .title {{
-  font-family: "Mint Vision Mono", "DejaVu Sans Mono";
+  font-family: "SolarBase Mono", "DejaVu Sans Mono";
   font-weight: bold;
   letter-spacing: 1px;
   color: @retro_gold;
@@ -207,7 +207,7 @@ tooltip, tooltip.background {{
 """
 
 CINNAMON_OVERRIDES = f"""
-/* ===================== Mint Vision overrides ===================== */
+/* ===================== SolarBase overrides ===================== */
 /* panel: translucent night glass with a teal horizon line */
 .panel-top, .panel-bottom, .panel-left, .panel-right {{
   background-color: rgba(11, 8, 32, 0.78);
@@ -216,7 +216,7 @@ CINNAMON_OVERRIDES = f"""
 }}
 .panel-top {{ border-bottom: 1px solid rgba(51, 242, 191, 0.55); box-shadow: 0 1px 6px rgba(51, 242, 191, 0.18); }}
 .panel-bottom {{ border-top: 1px solid rgba(51, 242, 191, 0.55); }}
-#panel {{ font-family: "Mint Vision Mono", "DejaVu Sans Mono"; }}
+#panel {{ font-family: "SolarBase Mono", "DejaVu Sans Mono"; }}
 
 /* menus and popups */
 .menu, .popup-combo-menu {{
@@ -256,7 +256,7 @@ CINNAMON_OVERRIDES = f"""
   font-family: "DejaVu Sans Mono";
 }}
 #menu-search-entry:focus {{ border-color: {TEAL}; }}
-.menu-selected-app-title {{ color: {GOLD}; font-family: "Mint Vision Mono", "DejaVu Sans Mono"; }}
+.menu-selected-app-title {{ color: {GOLD}; font-family: "SolarBase Mono", "DejaVu Sans Mono"; }}
 .menu-selected-app-description {{ color: #a69ee0; }}
 
 /* notifications */
@@ -292,7 +292,7 @@ CINNAMON_OVERRIDES = f"""
   border: 1px solid {TEAL};
   color: #ffffff;
 }}
-.calendar-month-label, .calendar-today-day-label {{ color: {GOLD}; font-family: "Mint Vision Mono", "DejaVu Sans Mono"; }}
+.calendar-month-label, .calendar-today-day-label {{ color: {GOLD}; font-family: "SolarBase Mono", "DejaVu Sans Mono"; }}
 .calendar-today-date-label {{ color: {TEAL}; }}
 
 /* tooltips and on-screen displays */
@@ -341,10 +341,10 @@ def main():
     open(p, "w").write(remap_css(css) + CINNAMON_OVERRIDES)
 
     open(os.path.join(OUT, "index.theme"), "w").write(
-        "[Desktop Entry]\nType=X-GNOME-Metatheme\nName=Mint-Vision\n"
+        "[Desktop Entry]\nType=X-GNOME-Metatheme\nName=SolarBase\n"
         "Comment=Retro-futurist night purple with neon teal and gold\nEncoding=UTF-8\n\n"
-        "[X-GNOME-Metatheme]\nGtkTheme=Mint-Vision\nMetacityTheme=Mint-Vision\n"
-        "IconTheme=Mint-Vision\nCursorTheme=Mint-Vision-Cursor\nButtonLayout=:minimize,maximize,close\n")
+        "[X-GNOME-Metatheme]\nGtkTheme=SolarBase\nMetacityTheme=SolarBase\n"
+        "IconTheme=SolarBase\nCursorTheme=SolarBase-Cursor\nButtonLayout=:minimize,maximize,close\n")
     print("built", OUT)
 
 

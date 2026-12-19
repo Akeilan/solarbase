@@ -16,7 +16,7 @@ sed -i "/==== Retro theme/,/==== end retro theme ====/d" ~/.config/gtk-3.0/gtk.c
 echo "Restored. Log out and back in to finish."
 
 # remove the all-capitals sidebar font
-rm -f ~/.local/share/fonts/MintVisionMono-Bold.ttf && fc-cache -f ~/.local/share/fonts
+rm -f ~/.local/share/fonts/SolarBaseMono-Bold.ttf && fc-cache -f ~/.local/share/fonts
 
 # file browser see-through: remove the launch overrides that start it with GTK_CSD=1
 rm -f ~/.local/share/applications/nemo.desktop ~/.local/share/dbus-1/services/nemo.service ~/.local/share/dbus-1/services/nemo.FileManager1.service

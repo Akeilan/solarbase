@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build "Mint Vision", a Chordamp skin matching the solarpunk-retro desktop.
+"""Build "SolarBase", a Chordamp skin matching the solarpunk-retro desktop.
 
 It takes Chordamp's own skin drawing code (folio_chord/skin.py), swaps its palette for
 purple / gold / teal, adds a sun-in-crystal badge and a neon grid strip, and draws a gold
@@ -54,7 +54,7 @@ swaps = [
     # volume / balance fills
     ("col = (0.25 + 0.75 * f * ACCENT[0], 0.2 + 0.1 * (1 - f), 0.25 + 0.6 * f * ACCENT[2])",
      "col = (0.2 + 0.8 * f, 0.55 + 0.35 * (1 - abs(f - 0.5)), 0.65 - 0.45 * f)"),
-    ('sk = Skin("Folio")', 'sk = Skin("Mint Vision")'),
+    ('sk = Skin("Folio")', 'sk = Skin("SolarBase")'),
 ]
 for a, b in swaps:
     if a not in code:
@@ -187,11 +187,11 @@ def text_sheet():
 
 ns = dict(vars(base))
 ns.update(_badge=_badge, _grid_strip=_grid_strip, math=math)
-exec(compile(code, "mint_vision_skin", "exec"), ns)
+exec(compile(code, "solarbase_skin", "exec"), ns)
 sk = ns["folio"]()
 sk.sheets["text"] = text_sheet()
 
-out = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/.local/share/folio-chord/skins/Mint Vision.wsz")
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/.local/share/folio-chord/skins/SolarBase.wsz")
 os.makedirs(os.path.dirname(out), exist_ok=True)
 with zipfile.ZipFile(out, "w") as z:
     for name, s in sk.sheets.items():

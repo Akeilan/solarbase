@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Mint-Vision-Cursor theme in ~/.icons (original artwork).
+"""Builds the SolarBase-Cursor theme in ~/.icons (original artwork).
 
 Neon outlines on ink-dark fills: teal arrow and text beam, gold pointing hand,
 spinning teal/gold busy ring, pink "not allowed". Anything not drawn here
@@ -13,7 +13,7 @@ import tempfile
 
 import cairo
 
-OUT = os.path.expanduser("~/.icons/Mint-Vision-Cursor")
+OUT = os.path.expanduser("~/.icons/SolarBase-Cursor")
 SIZES = (24, 32, 48, 64)
 INK = (11 / 255, 8 / 255, 32 / 255)
 TEAL = (.2, .95, .75)
@@ -159,8 +159,8 @@ def main():
         for a in aliases:
             os.symlink(name, os.path.join(OUT, "cursors", a))
     open(os.path.join(OUT, "index.theme"), "w").write(
-        "[Icon Theme]\nName=Mint-Vision-Cursor\nComment=Neon wireframe cursors\nInherits=Bibata-Modern-Classic\n")
-    open(os.path.join(OUT, "cursor.theme"), "w").write("[Icon Theme]\nInherits=Mint-Vision-Cursor\n")
+        "[Icon Theme]\nName=SolarBase-Cursor\nComment=Neon wireframe cursors\nInherits=Bibata-Modern-Classic\n")
+    open(os.path.join(OUT, "cursor.theme"), "w").write("[Icon Theme]\nInherits=SolarBase-Cursor\n")
     shutil.rmtree(tmp)
     # preview sheet for a quick look
     sheet = cairo.ImageSurface(cairo.FORMAT_ARGB32, 64 * 7 + 16, 80)
@@ -170,7 +170,7 @@ def main():
     for i, (name, (draw, _, animated, _)) in enumerate(CURSORS.items()):
         c.set_source_surface(render(draw, 64, 3 if animated else None), 8 + i * 64, 8)
         c.paint()
-    sheet.write_to_png(os.path.join(os.path.dirname(OUT), "Mint-Vision-Cursor-preview.png"))
+    sheet.write_to_png(os.path.join(os.path.dirname(OUT), "SolarBase-Cursor-preview.png"))
     print("built", OUT)
 
 

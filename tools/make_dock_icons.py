@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SolarBase dock icons: original, debranded, one per job.
 
-Each icon is a dark Mint Vision glass tile with a neon line glyph that shows
+Each icon is a dark SolarBase glass tile with a neon line glyph that shows
 what the app does (browse, chat, play music...), not who made it.
 
     make_dock_icons.py [OUT_DIR]      default ~/.local/share/retro-theme/dock-icons

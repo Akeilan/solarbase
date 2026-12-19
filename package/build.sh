@@ -25,23 +25,11 @@ finish() {   # $1 the package, $2 its root: control, scripts, docs, permissions,
 # ---- SolarBase: the app theme, icons, cursors, font, neon backgrounds, sounds, splash
 R=build/solarbase; rm -rf $R; S=$R/usr/share
 mkdir -p $S/themes/SolarBase $S/icons
-cp -r themes/Mint-Vision/gtk-3.0 $S/themes/SolarBase/    # (its gtk-2.0 is a link to Mint's: not packaged)
-sed -e 's/Mint-Vision/SolarBase/g' themes/Mint-Vision/index.theme > $S/themes/SolarBase/index.theme
-sed -i 's/Mint Vision Mono/SolarBase Mono/g' $S/themes/SolarBase/gtk-3.0/gtk.css $S/themes/SolarBase/gtk-3.0/gtk-dark.css
-cp -r icons/Mint-Vision $S/icons/SolarBase
-cp -r icons/Mint-Vision-Cursor $S/icons/SolarBase-Cursor
-sed -i 's/^Name=Mint-Vision/Name=SolarBase/' $S/icons/SolarBase/index.theme $S/icons/SolarBase-Cursor/index.theme
-sed -i 's/Mint-Vision/SolarBase/g' $S/icons/SolarBase-Cursor/cursor.theme
+cp -r themes/SolarBase/gtk-3.0 themes/SolarBase/index.theme $S/themes/SolarBase/    # (its gtk-2.0 is a link to Mint's: not packaged)
+cp -r icons/SolarBase icons/SolarBase-Cursor $S/icons/
 gtk-update-icon-cache -q -f $S/icons/SolarBase
 mkdir -p $S/fonts/truetype/solarbase
-python3 -I - fonts/MintVisionMono-Bold.ttf $S/fonts/truetype/solarbase/SolarBaseMono-Bold.ttf <<'PY'
-import sys
-from fontTools.ttLib import TTFont
-f = TTFont(sys.argv[1])
-for r in f['name'].names:
-    r.string = r.toUnicode().replace('Mint Vision Mono', 'SolarBase Mono').replace('MintVisionMono', 'SolarBaseMono')
-f.save(sys.argv[2])
-PY
+cp fonts/SolarBaseMono-Bold.ttf $S/fonts/truetype/solarbase/
 B=$S/backgrounds/solarbase; mkdir -p $B
 cp $T/wallpaper-neon.mp4 $B/neon.mp4; cp $T/wallpaper-neon.png $B/neon.png
 cp $T/alt/1-sunset.png $B/sunset.png; cp $T/alt/2-tunnel.png $B/tunnel.png

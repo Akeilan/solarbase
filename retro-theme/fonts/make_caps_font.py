@@ -1,4 +1,4 @@
-# Builds "Mint Vision Mono": DejaVu Sans Mono Bold with every lowercase letter drawn as its capital.
+# Builds "SolarBase Mono": DejaVu Sans Mono Bold with every lowercase letter drawn as its capital.
 # DejaVu's licence allows modified copies under a new name.
 import sys, unicodedata
 from fontTools.ttLib import TTFont
@@ -17,8 +17,8 @@ for t in f["cmap"].tables:
         if len(up) == 1 and ord(up) in m:
             m[cp] = m[ord(up)]
 
-names = {1: "Mint Vision Mono", 4: "Mint Vision Mono Bold", 16: "Mint Vision Mono",
-         6: "MintVisionMono-Bold", 3: "MintVisionMono-Bold;derived from DejaVu Sans Mono Bold"}
+names = {1: "SolarBase Mono", 4: "SolarBase Mono Bold", 16: "SolarBase Mono",
+         6: "SolarBaseMono-Bold", 3: "SolarBaseMono-Bold;derived from DejaVu Sans Mono Bold"}
 for rec in f["name"].names:
     if rec.nameID in names:
         rec.string = names[rec.nameID]

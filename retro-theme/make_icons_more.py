@@ -1,4 +1,4 @@
-"""Mint-Vision, the rest: devices, status, session actions and emblems in full colour,
+"""SolarBase, the rest: devices, status, session actions and emblems in full colour,
 and the one-colour "symbolic" icons GTK uses in file dialogs, menus and the panel
 (places and drives). Original drawings in the same neon wireframe style as
 make_icons.py, which imports this.

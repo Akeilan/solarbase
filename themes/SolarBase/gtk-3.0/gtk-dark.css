@@ -4145,7 +4145,7 @@ window.csd.unified:not(.solid-csd):not(.fullscreen):not(.tiled):not(.tiled-top):
   background-color: #151132;
   margin: 0; }
 
-/* ===================== Mint Vision overrides ===================== */
+/* ===================== SolarBase overrides ===================== */
 @define-color retro_teal #33f2bf;
 @define-color retro_gold #ffd966;
 @define-color retro_green #39ff14;
@@ -4166,7 +4166,7 @@ headerbar:backdrop, .titlebar:not(headerbar):backdrop {
   box-shadow: none;
 }
 headerbar .title, .titlebar .title, .titlebar.default-decoration .title {
-  font-family: "Mint Vision Mono", "DejaVu Sans Mono";
+  font-family: "SolarBase Mono", "DejaVu Sans Mono";
   font-weight: bold;
   letter-spacing: 1px;
   color: @retro_gold;

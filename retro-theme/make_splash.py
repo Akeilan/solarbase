@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'splash')
-FONT = os.path.join(HERE, '..', 'fonts', 'MintVisionMono-Bold.ttf')
+FONT = os.path.join(HERE, '..', 'fonts', 'SolarBaseMono-Bold.ttf')
 W, H = 1920, 1080
 HZ = int(H * 0.62)                 # the horizon (the script places it at 0.62 of the screen too)
 FRAMES = 12                        # the ground's rolling loop
