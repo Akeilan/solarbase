@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ]; then
+    sysctl -q -p /etc/sysctl.d/20-solarbase-userns.conf 2>/dev/null || true
+    command -v update-grub >/dev/null && [ -d /boot/grub ] && update-grub 2>/dev/null || true
+fi

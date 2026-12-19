@@ -1,0 +1,6 @@
+/etc/apt/apt.conf.d/90solarbase-archives
+/etc/apt/preferences.d/no-snap.pref
+/etc/default/grub.d/50_solarbase.cfg
+/etc/NetworkManager/conf.d/50-solarbase.conf
+/etc/sysctl.d/20-solarbase-userns.conf
+/etc/systemd/system.conf.d/50-solarbase.conf

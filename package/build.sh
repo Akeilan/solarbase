@@ -1,5 +1,6 @@
 #!/bin/sh
-# Builds build/solarbase_<v>_all.deb and build/solarpunk-destiny_<v>_all.deb
+# Builds build/solarbase_<v>_all.deb, build/solarpunk-destiny_<v>_all.deb and
+# build/solarbase-system_<v>_all.deb (its own version: package/solarbase-system/VERSION)
 # from this repository (committed or not).
 set -e
 cd "$(dirname "$0")/.."
@@ -9,23 +10,24 @@ mkdir -p build
 
 finish() {   # $1 the package, $2 its root: control, scripts, docs, permissions, the .deb
     P=package/$1; R=$2
+    V=$VERSION; [ -f $P/VERSION ] && V=$(cat $P/VERSION)
     mkdir -p $R/DEBIAN $R/usr/share/doc/$1
     cp $P/copyright $R/usr/share/doc/$1/
     gzip -9n -c $P/changelog > $R/usr/share/doc/$1/changelog.gz
     cp $P/postinst $P/prerm $P/postrm $R/DEBIAN/
     [ -f $P/conffiles ] && cp $P/conffiles $R/DEBIAN/
     SIZE=$(du -sk --exclude=DEBIAN $R | cut -f1)
-    sed -e "s/@VERSION@/$VERSION/g" -e "s/@SIZE@/$SIZE/" $P/control > $R/DEBIAN/control
+    sed -e "s/@VERSION@/$V/g" -e "s/@SIZE@/$SIZE/" $P/control > $R/DEBIAN/control
     find $R -type d -exec chmod 755 {} +; find $R -type f -exec chmod 644 {} +
     chmod 755 $R/DEBIAN/postinst $R/DEBIAN/prerm $R/DEBIAN/postrm
     [ -d $R/usr/share/solarpunk-destiny/hud ] && chmod 755 $R/usr/share/solarpunk-destiny/hud/sensors.sh
-    fakeroot dpkg-deb --build -Zxz $R build/$1_${VERSION}_all.deb
+    fakeroot dpkg-deb --build -Zxz $R build/$1_${V}_all.deb
 }
 
 # ---- SolarBase: the app theme, icons, cursors, font, neon backgrounds, sounds, splash
 R=build/solarbase; rm -rf $R; S=$R/usr/share
 mkdir -p $S/themes/SolarBase $S/icons
-cp -r themes/SolarBase/gtk-3.0 themes/SolarBase/index.theme $S/themes/SolarBase/    # (its gtk-2.0 is a link to Mint's: not packaged)
+cp -r themes/SolarBase/gtk-3.0 themes/SolarBase/index.theme $S/themes/SolarBase/
 cp -r icons/SolarBase icons/SolarBase-Cursor $S/icons/
 gtk-update-icon-cache -q -f $S/icons/SolarBase
 mkdir -p $S/fonts/truetype/solarbase
@@ -54,3 +56,9 @@ mkdir -p $S/plymouth/themes/solarpunk-destiny
 cp destiny/splash/*.png destiny/splash/solarpunk-destiny.plymouth destiny/splash/solarpunk-destiny.script $S/plymouth/themes/solarpunk-destiny/
 mkdir -p $S/glib-2.0/schemas; cp $P/zz_solarpunk-destiny.gschema.override $S/glib-2.0/schemas/
 finish solarpunk-destiny $R
+
+# ---- SolarBase system settings: no Snap, Electron sandbox, shutdown timeout, NetworkManager,
+# os-prober, package cache cleanup
+R=build/solarbase-system; rm -rf $R; mkdir -p $R
+cp -r package/solarbase-system/etc $R/
+finish solarbase-system $R

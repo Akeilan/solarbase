@@ -1,0 +1,5 @@
+// SolarBase: clear downloaded package files after 7 days (kept at least 2),
+// and keep at most 500 MB of them.
+APT::Archives::MaxAge "7";
+APT::Archives::MinAge "2";
+APT::Archives::MaxSize "500";

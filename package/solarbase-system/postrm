@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    command -v update-grub >/dev/null && [ -d /boot/grub ] && update-grub 2>/dev/null || true
+fi

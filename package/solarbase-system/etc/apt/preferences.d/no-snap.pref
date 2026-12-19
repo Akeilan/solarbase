@@ -1,0 +1,5 @@
+# SolarBase: no Snap. Stops repository packages (Ubuntu's Firefox, Thunderbird
+# and Chromium stubs among them) from pulling in snapd.
+Package: snapd
+Pin: release a=*
+Pin-Priority: -10
