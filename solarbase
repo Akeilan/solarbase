@@ -38,7 +38,6 @@ $HOME/.icons/SolarBase-Cursor/|icons/SolarBase-Cursor/
 $HOME/.local/share/fonts/SolarBaseMono-Bold.ttf|fonts/SolarBaseMono-Bold.ttf
 $HOME/.local/share/folio-chord/skins/SolarBase.wsz|state/files/chordamp/SolarBase.wsz
 $HOME/.config/cairo-dock/current_theme/|state/files/cairo-dock/current_theme/
-$HOME/.config/gtk-3.0/gtk.css|state/files/gtk.css
 EOF
   for a in "${AUTOSTART[@]}"; do echo "$HOME/.config/autostart/$a|state/files/autostart/$a"; done
   echo "$(dirname "$TEAMS_CFG")/solarbase-icon.png|state/files/teams/solarbase-icon.png"
@@ -127,7 +126,6 @@ cmd_off() {
   dconf load / < "$S/dconf/off.ini"
   while read -r k; do [ -n "$k" ] && dconf reset "$k"; done < "$S/dconf/off-reset.txt"
   # files the theme owns
-  cmp -s "$HOME/.config/gtk-3.0/gtk.css" "$F/gtk.css" && rm -f "$HOME/.config/gtk-3.0/gtk.css"
   db=$(crt_db); [ -n "$db" ] && [ -f "$PRE/cool-retro-term-default.sqlite" ] && cp "$PRE/cool-retro-term-default.sqlite" "$db"
   if [ -f "$CHORD_CFG" ]; then
     old=$(python3 -I "$PKG/tools/jsonkey.py" "$PRE/folio-chord-settings.json" get skin)
