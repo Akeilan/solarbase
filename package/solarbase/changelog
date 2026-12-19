@@ -1,3 +1,14 @@
+solarbase (0.2.3) noble; urgency=medium
+
+  * Programs' icons that SolarBase doesn't draw now come from Papirus-Dark
+    (Ubuntu's papirus-icon-theme) instead of Linux Mint's Mint-L, and the
+    cursors it doesn't draw from Ubuntu's bibata-cursor-theme. No Mint
+    package is needed any more.
+  * The app theme is built from a copy of Mint-L-Dark-Purple (GPL-3+) kept in
+    the source, with credit; the GTK 2 link and the Cinnamon parts are gone.
+
+ -- SolarBase <348769635+Akeilan@users.noreply.github.com>  Sat, 19 Dec 2026 20:48:04 +0100
+
 solarbase (0.2.2) noble; urgency=medium
 
   * The theme, icons, cursors and font are kept under the SolarBase name in

@@ -3,11 +3,11 @@ Version: @VERSION@
 Architecture: all
 Maintainer: SolarBase <348769635+Akeilan@users.noreply.github.com>
 Installed-Size: @SIZE@
-Depends: orrery-desktop (>= 0.2.13), plymouth (>= 0.9.5), fontconfig
+Depends: orrery-desktop (>= 0.2.13), plymouth (>= 0.9.5), fontconfig, papirus-icon-theme, bibata-cursor-theme
 Replaces: commodore-solar
 Conflicts: commodore-solar
 Provides: commodore-solar (= @VERSION@)
-Recommends: bibata-cursor-theme | mint-cursor-themes, slick-greeter, initramfs-tools
+Recommends: slick-greeter, initramfs-tools
 Section: x11
 Priority: optional
 Description: SolarBase, the retro solarpunk look for the Orrery desktop

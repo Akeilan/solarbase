@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Builds the "SolarBase" desktop theme in ~/.themes from Linux Mint's Mint-L-Dark-Purple.
+"""Builds the "SolarBase" desktop theme in ~/.themes from Linux Mint's Mint-L-Dark-Purple
+(GPL-3+; its GTK 3 source is kept in themes/upstream/Mint-L-Dark-Purple, so no Mint package is needed).
 
 - gtk-3.0: every app (and window frames). Mint's greys are remapped onto the night-purple
   ramp of the wallpaper, purples onto a C64 blue-violet accent, then neon overrides are added:
   ink-dark title bars with a teal edge, gold mono titles, ring-style neon window buttons.
-- cinnamon: the panel, menus, popups, notifications, Alt-Tab and calendar: translucent night
-  glass with teal edges, a neon-green bar on the hovered menu row, gold headings.
-- gtk-2.0 links to Mint's (only a few old apps use it).
+(No GTK 2 or Cinnamon parts: no installed app uses GTK 2, and Cinnamon is gone.)
 
-Run again to rebuild; it only writes inside ~/.themes/SolarBase.
+Run again to rebuild; it only writes inside ~/.themes/SolarBase, or the folder given as the first argument.
 """
 import colorsys
 import math
@@ -18,8 +17,9 @@ import shutil
 
 import cairo
 
-SRC = "/usr/share/themes/Mint-L-Dark-Purple"
-OUT = os.path.expanduser("~/.themes/SolarBase")
+import sys
+SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "themes", "upstream", "Mint-L-Dark-Purple")
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/.themes/SolarBase")
 
 # night-purple ramp: (grey lightness in, colour out)
 RAMP = [
@@ -331,14 +331,6 @@ def main():
         open(p, "w").write(remap_css(css) + GTK_OVERRIDES)
     make_buttons(os.path.join(OUT, "gtk-3.0", "assets"))
 
-    # gtk-2.0: reuse Mint's
-    os.symlink(os.path.join(SRC, "gtk-2.0"), os.path.join(OUT, "gtk-2.0"))
-
-    # cinnamon
-    shutil.copytree(os.path.join(SRC, "cinnamon"), os.path.join(OUT, "cinnamon"))
-    p = os.path.join(OUT, "cinnamon", "cinnamon.css")
-    css = open(p).read()
-    open(p, "w").write(remap_css(css) + CINNAMON_OVERRIDES)
 
     open(os.path.join(OUT, "index.theme"), "w").write(
         "[Desktop Entry]\nType=X-GNOME-Metatheme\nName=SolarBase\n"

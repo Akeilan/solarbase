@@ -1,9 +1,11 @@
 # SolarBase
 
-The retro 8-bit / solarpunk desktop for Linux Mint Cinnamon, packaged so it
+The retro 8-bit / solarpunk look for the Orrery desktop, packaged so it
 can be switched off for another theme and brought back exactly as it was.
 All artwork, sounds, icons, cursors and the font variant were made for it;
-no third-party logos or wallpapers.
+no third-party logos or wallpapers. The app theme is built from Linux Mint's
+Mint-L-Dark-Purple (GPL-3+, copy in `themes/upstream`); icons and cursors not
+drawn here come from Papirus-Dark and Bibata, installed from Ubuntu.
 
 ```bash
 ~/src/solarbase/solarbase status   # what is on

@@ -3,7 +3,8 @@
 devices, dialog, session and emblem icons, and the one-colour symbolic icons for places
 and drives (original art; the rest is in make_icons_more.py).
 
-Inherits Mint-L-Purple for everything not drawn here (mostly programs' own icons).
+Inherits Papirus-Dark (Ubuntu's papirus-icon-theme) for everything not drawn here
+(mostly programs' own icons).
 Output: ~/.icons/SolarBase, or the folder given as the first argument.
 """
 import math
@@ -395,7 +396,7 @@ def main():
             os.symlink(names[0] + ".svg", os.path.join(OUT, "symbolic", alias + ".svg"))
     with open(os.path.join(OUT, "index.theme"), "w") as f:
         f.write("[Icon Theme]\nName=SolarBase\nComment=Neon wireframe folders and files for the retro desktop\n")
-        f.write("Inherits=Mint-L-Purple,Mint-L,Adwaita,gnome,hicolor\n")
+        f.write("Inherits=Papirus-Dark,Adwaita,hicolor\n")
         f.write("Directories=" + ",".join(d for d, *_ in dirs) + ",symbolic\n\n")
         for d, ctx, n, scale in dirs:
             f.write(f"[{d}]\nSize={n}\n" + (f"Scale={scale}\n" if scale == 2 else "") +
