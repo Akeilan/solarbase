@@ -4,3 +4,4 @@ retro-theme/__pycache__/
 # one computer's own settings and its desktop from before the theme (kept, not shared)
 retro-theme/backup/
 state/
+__pycache__/
