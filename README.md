@@ -1,15 +1,15 @@
-# Commodore Solar
+# SolarBase
 
-The retro Commodore / solarpunk desktop for Linux Mint Cinnamon, packaged so it
+The retro 8-bit / solarpunk desktop for Linux Mint Cinnamon, packaged so it
 can be switched off for another theme and brought back exactly as it was.
 All artwork, sounds, icons, cursors and the font variant were made for it;
 no third-party logos or wallpapers.
 
 ```bash
-~/src/commodore-solar/commodore-solar status   # what is on
-~/src/commodore-solar/commodore-solar save     # store tweaks made to the live look
-~/src/commodore-solar/commodore-solar off      # back to the pre-theme look
-~/src/commodore-solar/commodore-solar on       # Commodore Solar again
+~/src/solarbase/solarbase status   # what is on
+~/src/solarbase/solarbase save     # store tweaks made to the live look
+~/src/solarbase/solarbase off      # back to the pre-theme look
+~/src/solarbase/solarbase on       # SolarBase again
 ```
 
 `off` saves first, so `on` restores exactly what you had. Both end with the
@@ -49,13 +49,13 @@ desktop as it was there, so they're kept beside the repository but not in it
 The update watcher for the UI branches is turned off with the theme, so stock
 Nemo and terminal don't get flagged for rebuilding while you try other themes.
 
-## The packages: `commodore-solar` and `solarpunk-destiny`
+## The packages: `solarbase` and `solarpunk-destiny`
 
 For the Orrery desktop (not Cinnamon), `package/build.sh` builds two Debian
 packages into `build/`:
 
-- **commodore-solar**: the app theme (GTK 3), icons, cursors and the mono font,
-  installed under the Commodore Solar name; the neon grid and other retro
+- **solarbase**: the app theme (GTK 3), icons, cursors and the mono font,
+  installed under the SolarBase name; the neon grid and other retro
   backgrounds; the sounds; the login screen's look; Orrery's defaults for all
   of these; and the boot splash, a striped sun rising over a neon grid
   (`splash/`, drawn by `retro-theme/make_splash.py`).

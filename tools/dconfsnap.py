@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dconf part of a Commodore Solar snapshot.
+"""dconf part of a SolarBase snapshot.
 
   dconfsnap.py save CURRENT.ini PRETHEME.ini OUTDIR
   dconfsnap.py mirror OUTDIR      (adds Orrery's copies to files saved before)

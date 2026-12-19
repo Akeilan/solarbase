@@ -1,4 +1,4 @@
-# Commodore Solar boot splash: the sun rises with the boot's progress over a
+# SolarBase boot splash: the sun rises with the boot's progress over a
 # grid that rolls toward you. Drawn for 1920x1080 and scaled to the screen.
 
 W = Window.GetWidth(); H = Window.GetHeight(); X0 = Window.GetX(); Y0 = Window.GetY();

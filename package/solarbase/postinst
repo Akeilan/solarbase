@@ -1,12 +1,14 @@
 #!/bin/sh
 set -e
-THEME=/usr/share/plymouth/themes/commodore-solar/commodore-solar.plymouth
+THEME=/usr/share/plymouth/themes/solarbase/solarbase.plymouth
 if [ "$1" = configure ]; then
     # the boot splash: above the others (Mint's is 200), so "auto" picks it
     update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth "$THEME" 250
     # a login-screen file the old install script wrote overrides these defaults: keep it aside
     C=/etc/lightdm/slick-greeter.conf
-    if [ -f "$C" ] && grep -q 'mint-vision' "$C"; then mv -f "$C" "$C.before-commodore-solar"; fi
+    if [ -f "$C" ] && grep -q 'mint-vision' "$C"; then mv -f "$C" "$C.before-solarbase"; fi
+    # the same file set aside under the old package name (commodore-solar): kept under this one
+    if [ -f "$C.before-commodore-solar" ] && [ ! -f "$C.before-solarbase" ]; then mv "$C.before-commodore-solar" "$C.before-solarbase"; fi
     if command -v update-initramfs >/dev/null; then update-initramfs -u; fi
 fi
 exit 0

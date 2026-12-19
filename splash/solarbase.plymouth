@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=SolarBase
+Description=A striped sun rising over a neon grid as the computer starts.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/solarbase
+ScriptFile=/usr/share/plymouth/themes/solarbase/solarbase.script

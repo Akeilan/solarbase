@@ -1,8 +1,0 @@
-commodore-solar (0.1.0) noble; urgency=medium
-
-  * The first package: the app theme, icons, cursors and font under the
-    Commodore Solar name, the neon backgrounds and sounds, defaults for Orrery
-    and the login screen, and a new boot splash (a sun rising over a neon
-    grid) in place of Mint's.
-
- -- Commodore Solar <348769635+Akeilan@users.noreply.github.com>  Wed, 16 Dec 2026 19:47:47 +0100

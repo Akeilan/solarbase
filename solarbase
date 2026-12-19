@@ -1,12 +1,12 @@
 #!/bin/bash
-# Commodore Solar: the retro Commodore / solarpunk desktop as one package.
+# SolarBase: the retro 8-bit / solarpunk desktop as one package.
 #
-#   commodore-solar status      what is on right now
-#   commodore-solar save        copy the live look into this package (do this
+#   solarbase status      what is on right now
+#   solarbase save        copy the live look into this package (do this
 #                               after tweaking it, before switching away)
-#   commodore-solar off         step away from it: back to the look from before
+#   solarbase off         step away from it: back to the look from before
 #                               the theme, ready for another theme
-#   commodore-solar on          bring it all back exactly as saved
+#   solarbase on          bring it all back exactly as saved
 #
 # on/off end with the steps that need your password (packages, login screen);
 # add --no-system to skip those and do only your own account.
@@ -82,7 +82,7 @@ start_extras() {
 }
 
 cmd_save() {
-  [ "$(cur_mode)" = on ] || { warn "Commodore Solar is not on; nothing to save (it would save the other look)."; exit 1; }
+  [ "$(cur_mode)" = on ] || { warn "SolarBase is not on; nothing to save (it would save the other look)."; exit 1; }
   say "Saving the live look into $PKG"
   pieces | while IFS='|' read -r live rel; do copy "$live" "$PKG/$rel"; done
   db=$(crt_db); [ -n "$db" ] && copy "$db" "$F/cool-retro-term.sqlite"
@@ -112,7 +112,7 @@ cur_mode() {
 }
 
 cmd_status() {
-  echo "Commodore Solar is $(cur_mode)."
+  echo "SolarBase is $(cur_mode)."
   printf '  desktop theme  %s\n' "$(look_name)"
   printf '  dock/HUD/wallpaper  %s\n' "$(for p in cairo-dock conky; do pgrep -x $p >/dev/null && printf '%s ' $p; done; pgrep -f '^(/usr/bin/)?python3 [^ ]*/retro-theme/live-wallpaper[.]py' >/dev/null && printf 'live-wallpaper')"
   for p in nemo gnome-terminal cinnamon; do printf '  %-14s %s\n' "$p" "$(dpkg-query -W -f='${Version}' $p 2>/dev/null)"; done
@@ -123,7 +123,7 @@ cmd_status() {
 
 cmd_off() {
   [ "$(cur_mode)" = on ] && { say "Saving first, so 'on' brings back exactly this."; cmd_save; }
-  say "Switching Commodore Solar off"
+  say "Switching SolarBase off"
   stop_extras
   for a in "${AUTOSTART[@]}"; do rm -f "$HOME/.config/autostart/$a"; done
   # settings: the same keys, as they were before the theme
@@ -157,7 +157,7 @@ cmd_off() {
 }
 
 cmd_on() {
-  say "Switching Commodore Solar on"
+  say "Switching SolarBase on"
   pieces | while IFS='|' read -r live rel; do
     [ -e "$PKG/$rel" ] && copy "$PKG/$rel" "$live"
   done
@@ -181,7 +181,7 @@ cmd_on() {
   systemctl --user enable --now mint-vision-ui-watch.path >/dev/null 2>&1
   dbus-send --session --dest=org.Cinnamon --type=method_call /org/Cinnamon org.Cinnamon.ReloadXlet string:grouped-window-list@cinnamon.org string:APPLET 2>/dev/null
   stop_extras; start_extras
-  say "Your account has the Commodore Solar look again."
+  say "Your account has the SolarBase look again."
 
   [ "${1:-}" = --no-system ] && { warn "Skipped: Mint Vision Nemo/terminal packages and the login screen (run without --no-system)."; return; }
   say "Now the parts that need your password: Mint Vision Nemo and terminal, themed login screen."
