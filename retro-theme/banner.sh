@@ -6,7 +6,7 @@ if [[ $- == *i* && -n "$GNOME_TERMINAL_SCREEN" && -z "$RETRO_BANNER_SHOWN" ]]; t
   _w=$(tput cols 2>/dev/null || echo 80)
   _c() { printf "%*s\n" $(( (${#1} + _w) / 2 )) "$1"; }
   echo
-  _c "**** MINT VISION BASIC V3 ****"
+  _c "**** SOLARBASE BASIC V3 ****"
   echo
   _c "${_mem}G RAM SYSTEM  ${_free} BYTES FREE"
   echo
