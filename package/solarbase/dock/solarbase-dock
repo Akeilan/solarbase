@@ -1,0 +1,16 @@
+#!/bin/sh
+# Starts Cairo-Dock in the Orrery session. The first time, it gives the account
+# SolarBase's dock (an account that has its own dock settings keeps them).
+# Apps opened from the dock start at home, whoever restarted it and from where.
+conf="${XDG_CONFIG_HOME:-$HOME/.config}/cairo-dock"
+if [ ! -e "$conf/current_theme" ]; then
+    mkdir -p "$conf" && cp -r /usr/share/solarbase/dock/theme "$conf/current_theme"
+fi
+cd "$HOME" || exit 1
+# OpenGL, unless it would be drawn by the processor (a virtual machine, no driver)
+gl=-o
+if command -v glxinfo >/dev/null 2>&1 &&
+   glxinfo -B 2>/dev/null | grep -qiE 'renderer string: *(llvmpipe|softpipe)'; then
+    gl=-c
+fi
+exec cairo-dock "$gl" "$@"

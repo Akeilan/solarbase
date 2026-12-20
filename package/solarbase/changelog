@@ -1,3 +1,16 @@
+solarbase (0.2.4) noble; urgency=medium
+
+  * The dock: Cairo-Dock starts in the Orrery session
+    (/etc/xdg/autostart/cairo-dock.desktop, which an account's own
+    ~/.config/autostart/cairo-dock.desktop replaces). The first time, an
+    account gets SolarBase's dock: the neon frame and icons, and launchers
+    for the menu, Atlas, the terminal, Brave, BPSS Writer, Music and
+    Assistant, Software Library and Settings. An account with its own dock
+    settings keeps them. Where OpenGL is drawn by the processor (a virtual
+    machine), the dock draws without it.
+
+ -- SolarBase <348769635+Akeilan@users.noreply.github.com>  Sun, 20 Dec 2026 09:29:44 +0100
+
 solarbase (0.2.3) noble; urgency=medium
 
   * Programs' icons that SolarBase doesn't draw now come from Papirus-Dark

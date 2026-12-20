@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Cairo-Dock
+Comment=SolarBase's dock
+Exec=/usr/libexec/solarbase/solarbase-dock
+TryExec=cairo-dock
+OnlyShowIn=Orrery;
+NoDisplay=true
+X-GNOME-Autostart-Delay=5
+X-GNOME-Autostart-enabled=true

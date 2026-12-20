@@ -21,6 +21,7 @@ finish() {   # $1 the package, $2 its root: control, scripts, docs, permissions,
     find $R -type d -exec chmod 755 {} +; find $R -type f -exec chmod 644 {} +
     chmod 755 $R/DEBIAN/postinst $R/DEBIAN/prerm $R/DEBIAN/postrm
     [ -d $R/usr/share/solarpunk-destiny/hud ] && chmod 755 $R/usr/share/solarpunk-destiny/hud/sensors.sh
+    [ -f $R/usr/libexec/solarbase/solarbase-dock ] && chmod 755 $R/usr/libexec/solarbase/solarbase-dock
     fakeroot dpkg-deb --build -Zxz $R build/$1_${V}_all.deb
 }
 
@@ -40,6 +41,12 @@ mkdir -p $S/sounds/solarbase; cp $T/sounds/*.wav $S/sounds/solarbase/
 mkdir -p $S/plymouth/themes/solarbase
 cp splash/*.png splash/solarbase.plymouth splash/solarbase.script $S/plymouth/themes/solarbase/
 mkdir -p $S/glib-2.0/schemas; cp package/solarbase/zz_solarbase.gschema.override $S/glib-2.0/schemas/
+# the dock: its default settings and icons, the start script, the session's autostart
+mkdir -p $S/solarbase/dock/icons $R/usr/libexec/solarbase $R/etc/xdg/autostart
+cp -r package/solarbase/dock/theme $S/solarbase/dock/
+cp $T/dock-icons/*.svg $S/solarbase/dock/icons/
+cp package/solarbase/dock/solarbase-dock $R/usr/libexec/solarbase/
+cp package/solarbase/dock/cairo-dock.desktop $R/etc/xdg/autostart/
 finish solarbase $R
 
 # ---- Solarpunk Destiny: the river and solar backgrounds, the monitor card, Atlas's defaults, splash

@@ -7,14 +7,19 @@ Depends: orrery-desktop (>= 0.2.13), plymouth (>= 0.9.5), fontconfig, papirus-ic
 Replaces: commodore-solar
 Conflicts: commodore-solar
 Provides: commodore-solar (= @VERSION@)
-Recommends: slick-greeter, initramfs-tools
+Recommends: slick-greeter, initramfs-tools, cairo-dock-core, cairo-dock-animated-icons-plug-in,
+ cairo-dock-icon-effect-plug-in, cairo-dock-illusion-plug-in, cairo-dock-showdesktop-plug-in,
+ cairo-dock-dustbin-plug-in, cairo-dock-dialog-rendering-plug-in, cairo-dock-drop-indicator-plug-in,
+ cairo-dock-rendering-plug-in, mesa-utils
 Section: x11
 Priority: optional
 Description: SolarBase, the retro solarpunk look for the Orrery desktop
  The default look of the desktop: a night-purple app theme with neon teal and
  gold, wireframe icons and cursors, an all-capitals mono font, the neon grid
  background (a picture and a video) and others, desktop sounds, the login
- screen's look and a boot splash where a striped sun rises over a neon grid.
+ screen's look, a boot splash where a striped sun rises over a neon grid, and
+ the dock (Cairo-Dock with SolarBase's icons), set up for each account the
+ first time it logs in to Orrery.
  .
  Each user can still choose other themes in Orrery's Settings; the boot
  splash is the computer's.

@@ -1,3 +1,9 @@
+solarpunk-destiny (0.2.4) noble; urgency=medium
+
+  * Version in step with solarbase 0.2.4 (no changes).
+
+ -- SolarBase <348769635+Akeilan@users.noreply.github.com>  Sun, 20 Dec 2026 09:29:44 +0100
+
 solarpunk-destiny (0.2.3) noble; urgency=medium
 
   * Rebuilt with SolarBase 0.2.3.
