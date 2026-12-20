@@ -1,3 +1,17 @@
+solarpunk-destiny (0.2.6) noble; urgency=medium
+
+  * The orchard road drift seen looking back down the road, for a second
+    screen (orchard-back.mp4, with a still, orchard-back.png).
+
+ -- SolarBase <348769635+Akeilan@users.noreply.github.com>  Sun, 20 Dec 2026 13:43:17 +0100
+
+solarpunk-destiny (0.2.5) noble; urgency=medium
+
+  * New background: the orchard road drift (orchard.mp4, with a still,
+    orchard.png), drifting down a farm road with people and robots picking.
+
+ -- SolarBase <348769635+Akeilan@users.noreply.github.com>  Sun, 20 Dec 2026 13:29:01 +0100
+
 solarpunk-destiny (0.2.4) noble; urgency=medium
 
   * Version in step with solarbase 0.2.4 (no changes).

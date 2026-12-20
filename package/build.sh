@@ -49,11 +49,13 @@ cp package/solarbase/dock/solarbase-dock $R/usr/libexec/solarbase/
 cp package/solarbase/dock/cairo-dock.desktop $R/etc/xdg/autostart/
 finish solarbase $R
 
-# ---- Solarpunk Destiny: the river and solar backgrounds, the monitor card, Atlas's defaults, splash
+# ---- Solarpunk Destiny: the river, orchard and solar backgrounds, the monitor card, Atlas's defaults, splash
 R=build/solarpunk-destiny; rm -rf $R; S=$R/usr/share; P=package/solarpunk-destiny
 B=$S/backgrounds/solarpunk-destiny; mkdir -p $B
 cp $T/wallpaper-river.mp4 $B/river.mp4; cp $T/wallpaper-river.png $B/river.png
 cp $T/wallpaper-river-back.mp4 $B/river-back.mp4; cp $T/wallpaper-river-back.png $B/river-back.png
+cp $T/wallpaper-orchard.mp4 $B/orchard.mp4; cp $T/wallpaper-orchard.png $B/orchard.png
+cp $T/wallpaper-orchard-back.mp4 $B/orchard-back.mp4; cp $T/wallpaper-orchard-back.png $B/orchard-back.png
 cp $T/wallpaper-solar.mp4 $B/solar.mp4; cp $T/solar.png $B/solar.png; cp $T/solar-mix.png $B/solar-mix.png
 mkdir -p $S/solarpunk-destiny/hud; cp destiny/hud/hud.conf destiny/hud/hud.lua destiny/hud/sensors.sh $S/solarpunk-destiny/hud/
 mkdir -p $R/etc/xdg/autostart $R/etc/xdg/atlas
