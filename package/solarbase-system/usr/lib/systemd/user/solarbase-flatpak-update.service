@@ -1,0 +1,10 @@
+[Unit]
+Description=Update your own Flatpak apps
+Documentation=man:flatpak-update(1)
+ConditionPathExists=/usr/bin/flatpak
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flatpak update --user --noninteractive --assumeyes
+Nice=10
+IOSchedulingClass=idle

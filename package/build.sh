@@ -58,7 +58,7 @@ mkdir -p $S/glib-2.0/schemas; cp $P/zz_solarpunk-destiny.gschema.override $S/gli
 finish solarpunk-destiny $R
 
 # ---- SolarBase system settings: no Snap, Electron sandbox, shutdown timeout, NetworkManager,
-# os-prober, package cache cleanup
+# os-prober, package cache cleanup, daily Flatpak updates
 R=build/solarbase-system; rm -rf $R; mkdir -p $R
-cp -r package/solarbase-system/etc $R/
+cp -r package/solarbase-system/etc package/solarbase-system/usr $R/
 finish solarbase-system $R

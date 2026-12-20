@@ -5,9 +5,11 @@ Maintainer: SolarBase <348769635+Akeilan@users.noreply.github.com>
 Installed-Size: @SIZE@
 Section: admin
 Priority: optional
+Depends: init-system-helpers (>= 1.52)
 Conflicts: ubuntu-system-adjustments, mintsystem
 Description: SolarBase system settings for an Ubuntu 24.04 base
  The few system-wide settings a SolarBase computer keeps: no Snap; Electron
  apps' sandbox allowed (unprivileged user namespaces); a 10-second limit on
  services at shutdown; NetworkManager managing every device; the boot menu
- finding other operating systems; downloaded packages cleared after a week.
+ finding other operating systems; downloaded packages cleared after a week;
+ daily updates of Flatpak apps, everyone's and each user's own.

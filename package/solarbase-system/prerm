@@ -1,2 +1,5 @@
 #!/bin/sh
 set -e
+if [ "$1" = remove ] && [ -d /run/systemd/system ]; then
+    deb-systemd-invoke stop solarbase-flatpak-update.timer >/dev/null || true
+fi

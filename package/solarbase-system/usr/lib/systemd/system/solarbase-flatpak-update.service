@@ -1,0 +1,12 @@
+[Unit]
+Description=Update the Flatpak apps installed for everyone
+Documentation=man:flatpak-update(1)
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=/usr/bin/flatpak
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flatpak update --system --noninteractive --assumeyes
+Nice=10
+IOSchedulingClass=idle

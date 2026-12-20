@@ -1,6 +1,22 @@
 #!/bin/sh
 set -e
+U=solarbase-flatpak-update.timer
 if [ "$1" = configure ]; then
     sysctl -q -p /etc/sysctl.d/20-solarbase-userns.conf 2>/dev/null || true
     command -v update-grub >/dev/null && [ -d /boot/grub ] && update-grub 2>/dev/null || true
+fi
+# daily Flatpak updates: everyone's apps (system timer) and each user's own (user timer, from
+# their next login). On the first install they're switched on; after that a choice to turn
+# one off is kept. (The same steps debhelper writes.)
+if [ "$1" = configure ] || [ "$1" = abort-upgrade ] || [ "$1" = abort-deconfigure ] || [ "$1" = abort-remove ]; then
+    deb-systemd-helper unmask $U >/dev/null || true
+    if deb-systemd-helper --quiet was-enabled $U; then deb-systemd-helper enable $U >/dev/null || true
+    else deb-systemd-helper update-state $U >/dev/null || true; fi
+    deb-systemd-helper --user unmask $U >/dev/null || true
+    if deb-systemd-helper --user --quiet was-enabled $U; then deb-systemd-helper --user enable $U >/dev/null || true
+    else deb-systemd-helper --user update-state $U >/dev/null || true; fi
+    if [ -d /run/systemd/system ]; then
+        systemctl --system daemon-reload >/dev/null || true
+        deb-systemd-invoke start $U >/dev/null || true
+    fi
 fi
