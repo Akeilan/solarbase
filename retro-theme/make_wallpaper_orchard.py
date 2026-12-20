@@ -11,6 +11,10 @@ the first.
 
   make_wallpaper_orchard.py --still OUT.png [FRAME]
   make_wallpaper_orchard.py --video OUT.mp4        (pipes to ffmpeg)
+
+Set ORCHARD_VIEW=back for the same ride seen looking back down the road: the
+same fields, workers and moment in the loop, with the low sun behind you, for
+a second screen.
 """
 import math
 import os
@@ -36,6 +40,7 @@ F = 1300.0
 CAM_H = 1.75              # eye height: sitting up on a cart
 HORIZON = H * 0.40
 TAU = 2 * math.pi
+VIEW_DIR = -1 if os.environ.get("ORCHARD_VIEW") == "back" else 1   # 1: ahead, -1: looking back
 
 # late-afternoon gold
 SKY_TOP = (0.36, 0.58, 0.82)
@@ -73,7 +78,7 @@ def camera(u):
     zc = u * LOOP_M
     xc = road_x(zc) + 0.25 * math.sin(TAU * 3 * u)
     ahead = 16.0
-    yaw = math.atan2(road_x(zc + ahead) - xc, ahead)
+    yaw = math.atan2(VIEW_DIR * (road_x(zc + VIEW_DIR * ahead) - xc), ahead)
     return zc, xc, yaw
 
 
@@ -83,12 +88,16 @@ class View:
         self.zc, self.xc, self.yaw = camera(u)
         self.cy, self.sy = math.cos(self.yaw), math.sin(self.yaw)
 
+    def dist(self, z0):
+        """How far ahead (in the view's direction) a point of the loop is, 0..LOOP_M."""
+        return (VIEW_DIR * (z0 - self.zc)) % LOOP_M
+
     def rel(self, z0):
-        d = (z0 - self.zc) % LOOP_M
-        return d, self.zc + d
+        d = self.dist(z0)
+        return d, self.zc + VIEW_DIR * d
 
     def proj(self, x, y, zw):
-        dx, dz = x - self.xc, zw - self.zc
+        dx, dz = VIEW_DIR * (x - self.xc), VIEW_DIR * (zw - self.zc)
         xr = dx * self.cy - dz * self.sy
         zr = dx * self.sy + dz * self.cy
         if zr < 0.05:
@@ -100,7 +109,7 @@ class View:
 
     def span(self, z0, z1):
         """A stretch [z0, z1) of the loop as distances ahead, clipped to what's in view, or None."""
-        d0 = (z0 - self.zc) % LOOP_M
+        d0 = (z0 - self.zc) % LOOP_M if VIEW_DIR > 0 else (self.zc - z1) % LOOP_M
         ln = (z1 - z0) % LOOP_M or LOOP_M
         if d0 + ln > LOOP_M:          # we're inside it
             d0 -= LOOP_M
@@ -123,8 +132,8 @@ def dsteps(a, b, n=48):
 
 def strip(ctx, v, side, o0, o1, a, b, n=48):
     """A ground band o0..o1 m from the road's middle on one side, a..b m ahead."""
-    near = [v.ground(side, o0, v.zc + d) for d in dsteps(a, b, n)]
-    far = [v.ground(side, o1, v.zc + d) for d in dsteps(a, b, n)]
+    near = [v.ground(side, o0, v.zc + VIEW_DIR * d) for d in dsteps(a, b, n)]
+    far = [v.ground(side, o1, v.zc + VIEW_DIR * d) for d in dsteps(a, b, n)]
     near = [p for p in near if p]
     far = [p for p in far if p]
     if len(near) < 2 or len(far) < 2:
@@ -935,14 +944,17 @@ def make_figure(rng, kind, frames=24):
                 ctx.scale(-1, 1)
             draw(ctx, i / frames)
             ctx = s.ctx()                       # light in sprite (screen) space: sun to the right
-            g = cairo.LinearGradient(w, 0, 0, h)
+            g = cairo.LinearGradient(w, 0, 0, h) if VIEW_DIR > 0 else cairo.LinearGradient(0, 0, w, h)
             g.add_color_stop_rgba(0, 1, .95, .80, .08)
             g.add_color_stop_rgba(.5, 0, 0, 0, 0)
             g.add_color_stop_rgba(1, .04, .06, .10, .24)
             ctx.set_operator(cairo.OPERATOR_ATOP)
             ctx.set_source(g)
             ctx.paint()
-            rim_light(s.surf)
+            if VIEW_DIR > 0:
+                rim_light(s.surf)                   # backlit by the sun ahead-right
+            else:
+                rim_light(s.surf, k=.35, lx=-1.0, ly=-.3)   # lit from behind you, on the left
             grain(s.surf, random.Random(seed), 6)
             out[mirror].append(s)
     return out
@@ -983,8 +995,8 @@ def ridge(ctx, rng, ybase, amp, col, lowcol, step=6, scallop=0.0, lit=0.0):
         while x < BW:
             y0 = yat(x)
             slope = (yat(x + 14) - yat(x - 14)) / 28        # (smoothed, so no combing)
-            if slope > .02:
-                k = min(1.0, slope * 1.4) * lit
+            if slope * VIEW_DIR > .02:
+                k = min(1.0, abs(slope) * 1.4) * lit
                 g = cairo.LinearGradient(0, y0 - 1, 0, y0 + amp * .8)
                 g.add_color_stop_rgba(0, 1, .93, .78, .5 * k)
                 g.add_color_stop_rgba(.35, 1, .93, .78, .22 * k)
@@ -1008,7 +1020,7 @@ def dither(surf, rng, amount):
 
 
 def make_backdrop():
-    rng = random.Random(11)
+    rng = random.Random(11 if VIEW_DIR > 0 else 12)
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, BW, BH)
     ctx = cairo.Context(s)
     g = cairo.LinearGradient(0, 0, 0, HORIZON)
@@ -1017,14 +1029,28 @@ def make_backdrop():
     g.add_color_stop_rgb(1, *SKY_LOW)
     ctx.set_source(g)
     ctx.paint()
-    sx = BW * .5 + 650                              # low sun, ahead-right
-    sun = cairo.RadialGradient(sx, HORIZON - 120, 30, sx, HORIZON - 120, 1400)
-    sun.add_color_stop_rgba(0, 1, .97, .82, 1)
-    sun.add_color_stop_rgba(.06, 1, .93, .70, .85)
-    sun.add_color_stop_rgba(.35, 1, .84, .56, .30)
-    sun.add_color_stop_rgba(1, 1, .84, .56, 0)
-    ctx.set_source(sun)
-    ctx.paint()
+    if VIEW_DIR > 0:
+        sx = BW * .5 + 650                          # low sun, ahead-right
+        sun = cairo.RadialGradient(sx, HORIZON - 120, 30, sx, HORIZON - 120, 1400)
+        sun.add_color_stop_rgba(0, 1, .97, .82, 1)
+        sun.add_color_stop_rgba(.06, 1, .93, .70, .85)
+        sun.add_color_stop_rgba(.35, 1, .84, .56, .30)
+        sun.add_color_stop_rgba(1, 1, .84, .56, 0)
+        ctx.set_source(sun)
+        ctx.paint()
+    else:                                           # the sun behind you: the sky opposite it
+        g = cairo.LinearGradient(0, 0, 0, HORIZON)
+        g.add_color_stop_rgba(0, .30, .50, .78, .35)
+        g.add_color_stop_rgba(.55, .30, .50, .78, 0)
+        g.add_color_stop_rgba(.78, .98, .76, .72, .45)  # a rosy band above the hills
+        g.add_color_stop_rgba(1, .98, .84, .70, .25)
+        ctx.set_source(g)
+        ctx.paint()
+        sun = cairo.RadialGradient(BW * .5 - 900, HORIZON, 50, BW * .5 - 900, HORIZON, 1500)
+        sun.add_color_stop_rgba(0, 1, .90, .70, .35)    # warmth from the sun off to the left behind
+        sun.add_color_stop_rgba(1, 1, .90, .70, 0)
+        ctx.set_source(sun)
+        ctx.paint()
     for _ in range(8):
         x, y = rng.uniform(0, BW), rng.uniform(40, HORIZON * .40)
         ctx.save()
@@ -1039,7 +1065,7 @@ def make_backdrop():
                          (BW * .30, HORIZON * .76, 400), (BW * .62, HORIZON * .80, 340),
                          (BW * .04, HORIZON * .30, 300)):
         make_cloud(ctx, rng, cx, base, cw)
-    ctx.set_source_rgba(1, .86, .62, .22)          # warm the clouds' undersides
+    ctx.set_source_rgba(1, .86, .62, .22 if VIEW_DIR > 0 else .34)   # warm the clouds
     ctx.set_operator(cairo.OPERATOR_SOFT_LIGHT)
     ctx.paint()
     ctx.set_operator(cairo.OPERATOR_OVER)
@@ -1236,7 +1262,7 @@ def draw_blend(ctx, sa, sb, f, sx, sy, s, fogamt, alpha=1.0):
 
 def shadow(ctx, p, rw, fa):
     ctx.save()
-    ctx.translate(p[0] - rw * .35, p[1])
+    ctx.translate(p[0] - rw * .35 if VIEW_DIR > 0 else p[0] + rw * .2, p[1] - (0 if VIEW_DIR > 0 else rw * .05))
     ctx.scale(rw, max(1.0, rw * CAM_H / p[2] * .9))
     ctx.arc(0, 0, 1, 0, TAU)
     ctx.restore()
@@ -1478,9 +1504,9 @@ def render(ctx, frame):
             w_ = (trips * u + extra[1]) % 1
             outward = w_ < .5
             off = off + dist * (2 * w_ if outward else 2 - 2 * w_)
-            flip = (side * (1 if outward else -1)) < 0
+            flip = (side * VIEW_DIR * (1 if outward else -1)) < 0
         elif kind in FIG:
-            flip = side > 0
+            flip = side * VIEW_DIR > 0
         dz, zw = v.rel(z0)
         if dz > Z_FAR or dz < .3:
             continue
@@ -1507,10 +1533,10 @@ def render(ctx, frame):
         sp = v.span(z0, z1)
         if not sp:
             continue
-        d = sp[0] - ((sp[0] - ((z0 - v.zc) % LOOP_M)) % 2.4)
+        d = sp[0] - ((sp[0] - v.dist(z0)) % 2.4)
         while d < sp[1]:
             if d > .5:
-                p = v.ground(side, 3.6, v.zc + d)
+                p = v.ground(side, 3.6, v.zc + VIEW_DIR * d)
                 if p:
                     items.append((p[2], "post", None, (side, d), 0, False))
             d += 2.4
@@ -1519,16 +1545,16 @@ def render(ctx, frame):
         if kind == "post":
             side, d = p
             fa = 1 - fog(zr)
-            b0 = v.ground(side, 3.6, v.zc + d)
-            t0 = v.ground(side, 3.6, v.zc + d, 1.1)
-            n0 = v.ground(side, 3.6, v.zc + d + 2.4, 0)
+            b0 = v.ground(side, 3.6, v.zc + VIEW_DIR * d)
+            t0 = v.ground(side, 3.6, v.zc + VIEW_DIR * d, 1.1)
+            n0 = v.ground(side, 3.6, v.zc + VIEW_DIR * (d + 2.4), 0)
             if not (b0 and t0):
                 continue
             ctx.set_line_cap(cairo.LINE_CAP_ROUND)
             if n0:
                 for hgt in (.55, .95):
-                    a1 = v.ground(side, 3.6, v.zc + d, hgt)
-                    a2 = v.ground(side, 3.6, v.zc + d + 2.4, hgt)
+                    a1 = v.ground(side, 3.6, v.zc + VIEW_DIR * d, hgt)
+                    a2 = v.ground(side, 3.6, v.zc + VIEW_DIR * (d + 2.4), hgt)
                     ctx.move_to(*a1[:2])
                     ctx.line_to(*a2[:2])
                     ctx.set_source_rgba(.52, .40, .28, fa)
@@ -1551,8 +1577,8 @@ def render(ctx, frame):
             shadow(ctx, p, spr.surf.get_width() * s * (.42 if kind == "tree" else .3), fa * a)
         draw_sprite(ctx, spr, p[0], p[1], s, fog(zr), a, flip)
 
-    # golden light from the low sun, ahead-right
-    for i in range(7):
+    # golden light from the low sun, ahead-right (none looking back: it's behind you)
+    for i in range(7 if VIEW_DIR > 0 else 0):
         k = .6 + .4 * math.sin(TAU * 2 * u + i * 1.9)
         a0 = math.pi - .22 - i * .10
         ox, oy = W + 260, -300
