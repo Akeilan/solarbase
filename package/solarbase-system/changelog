@@ -1,3 +1,11 @@
+solarbase-system (0.3.0) noble; urgency=medium
+
+  * Depends on GDebi (Ubuntu's), so double-clicking a downloaded .deb
+    installs it again. Linux Mint's Captain did this before it was removed,
+    and installs updating from the Solar package source get GDebi this way.
+
+ -- SolarBase <348769635+Akeilan@users.noreply.github.com>  Wed, 23 Dec 2026 08:40:00 +0100
+
 solarbase-system (0.2.0) noble; urgency=medium
 
   * Daily Flatpak updates: a system timer for the apps installed for
