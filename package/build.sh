@@ -23,7 +23,7 @@ finish() {   # $1 the package, $2 its root: control, scripts, docs, permissions,
     chmod 755 $R/DEBIAN/postinst $R/DEBIAN/prerm $R/DEBIAN/postrm
     [ -d $R/usr/share/solarpunk-destiny/hud ] && chmod 755 $R/usr/share/solarpunk-destiny/hud/sensors.sh
     [ -f $R/usr/libexec/solarbase/solarbase-dock ] && chmod 755 $R/usr/libexec/solarbase/solarbase-dock
-    for x in split-apt-suites install-deb no-release-upgrade; do
+    for x in split-apt-suites install-deb no-release-upgrade drop-mmdebstrap-apt-conf; do
         if [ -f $R/usr/libexec/solarbase/$x ]; then chmod 755 $R/usr/libexec/solarbase/$x; fi
     done
     fakeroot dpkg-deb --build -Zxz $R build/$1_${V}_all.deb

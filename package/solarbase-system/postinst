@@ -8,6 +8,9 @@ if [ "$1" = configure ]; then
     # one line, and apt reads only the first suite: one line per suite, the original kept as
     # ubuntu.list.solarbase.bak. Does nothing to a file that's right already.
     /usr/libexec/solarbase/split-apt-suites /etc/apt/sources.list.d/ubuntu.list || true
+    # the apt settings file the ISO build left behind (no package descriptions in the
+    # user's language): removed only while it holds just what the build wrote
+    /usr/libexec/solarbase/drop-mmdebstrap-apt-conf || true
 fi
 # Solar stays on 24.04: the release upgrader never offers a new Ubuntu release. Again
 # whenever its package puts its file back (the trigger in DEBIAN/triggers).

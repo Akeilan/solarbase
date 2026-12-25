@@ -1,0 +1,15 @@
+#!/bin/sh
+# drop-mmdebstrap-apt-conf [FILE]   (default /etc/apt/apt.conf.d/99mmdebstrap)
+# Solar's ISO build (mmdebstrap with two --aptopt options) left this file in the
+# system it installed; its "Acquire::Languages none" keeps apt from fetching the
+# package descriptions in the user's language. It's removed only when it holds
+# exactly what the build wrote, byte for byte; a file anyone has changed stays.
+# Exit status: 0 removed, 1 no such file or not the build's (left alone), 2 error.
+set -e
+F=${1:-/etc/apt/apt.conf.d/99mmdebstrap}
+[ -f "$F" ] && [ ! -L "$F" ] || exit 1
+W=$(mktemp) || exit 2
+trap 'rm -f "$W"' EXIT
+printf '%s\n' 'Apt::Install-Recommends "true";' 'Acquire::Languages "none";' > "$W" || exit 2
+cmp -s "$F" "$W" || exit 1
+rm -f "$F" || exit 2
