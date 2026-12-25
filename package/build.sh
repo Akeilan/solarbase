@@ -22,6 +22,9 @@ finish() {   # $1 the package, $2 its root: control, scripts, docs, permissions,
     chmod 755 $R/DEBIAN/postinst $R/DEBIAN/prerm $R/DEBIAN/postrm
     [ -d $R/usr/share/solarpunk-destiny/hud ] && chmod 755 $R/usr/share/solarpunk-destiny/hud/sensors.sh
     [ -f $R/usr/libexec/solarbase/solarbase-dock ] && chmod 755 $R/usr/libexec/solarbase/solarbase-dock
+    for x in split-apt-suites install-deb; do
+        if [ -f $R/usr/libexec/solarbase/$x ]; then chmod 755 $R/usr/libexec/solarbase/$x; fi
+    done
     fakeroot dpkg-deb --build -Zxz $R build/$1_${V}_all.deb
 }
 
@@ -67,7 +70,7 @@ mkdir -p $S/glib-2.0/schemas; cp $P/zz_solarpunk-destiny.gschema.override $S/gli
 finish solarpunk-destiny $R
 
 # ---- SolarBase system settings: no Snap, Electron sandbox, shutdown timeout, NetworkManager,
-# os-prober, package cache cleanup, daily Flatpak updates
+# os-prober, package cache cleanup, daily Flatpak updates, the .deb double-click, the source-line mend
 R=build/solarbase-system; rm -rf $R; mkdir -p $R
 cp -r package/solarbase-system/etc package/solarbase-system/usr $R/
 finish solarbase-system $R

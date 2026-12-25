@@ -1,0 +1,16 @@
+#!/bin/sh
+# Opens a downloaded .deb for installing (the double-click on a .deb): GDebi's window when
+# it's installed, otherwise GDebi's text installer (gdebi-core) in a terminal, which asks
+# for the password through pkexec and shows what it will install before it does.
+if [ "$1" = --in-terminal ]; then
+    shift
+    pkexec /usr/bin/gdebi "$1"; s=$?
+    printf '\nPress Enter to close. '; read -r _
+    exit $s
+fi
+[ -n "$1" ] || { echo "usage: install-deb FILE.deb" >&2; exit 2; }
+[ -x /usr/bin/gdebi-gtk ] && exec /usr/bin/gdebi-gtk "$1"
+if command -v gnome-terminal >/dev/null; then
+    exec gnome-terminal --title="Install package" -- "$0" --in-terminal "$1"
+fi
+exec x-terminal-emulator -e "$0" --in-terminal "$1"
