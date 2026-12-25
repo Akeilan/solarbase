@@ -1,3 +1,7 @@
-Copyright: the SolarBase authors, 2026.
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://github.com/Akeilan/solarbase
 
-solarbase-system holds only small configuration files written for SolarBase.
+Files: *
+Copyright: 2026 Akeilan
+License: MIT
+ solarbase-system holds small configuration files written for SolarBase.

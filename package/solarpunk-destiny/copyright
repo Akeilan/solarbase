@@ -1,6 +1,10 @@
-Copyright: the Solarpunk Destiny authors, 2026.
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Source: https://github.com/Akeilan/solarbase
 
-Solarpunk Destiny: the river and solar artwork, the system monitor card and
-the boot splash were made for this project, with no third-party logos or
-wallpapers. Its app theme, icons, cursors and font come from SolarBase
-(see /usr/share/doc/solarbase/copyright).
+Files: *
+Copyright: 2026 Akeilan
+License: MIT
+ Solarpunk Destiny's river and solar artwork, system monitor card and boot
+ splash were made for this project, with no third-party logos or wallpapers.
+ Its app theme, icons, cursors and font come from SolarBase (see
+ /usr/share/doc/solarbase/copyright).

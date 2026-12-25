@@ -1,20 +1,32 @@
-Copyright: the SolarBase authors, 2026.
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: solarbase
+Source: https://github.com/Akeilan/solarbase
 
-SolarBase: artwork, sounds, icons, cursors, themes and the boot splash
-were made for this project, with no third-party logos or wallpapers.
+Files: *
+Copyright: 2026 Akeilan
+License: MIT
+ SolarBase artwork, sounds, icons, cursors, themes, scripts and the boot
+ splash made for this project are licensed under the MIT licence (see LICENSE
+ in the source repository).
 
-The SolarBase app theme (GTK 3) is a modified version of Mint-L-Dark-Purple
-from Linux Mint's mint-l-theme, (c) 2012-2014 Linux Mint, GPL-3+
-(https://github.com/linuxmint/mint-l-theme): its colours are remapped and
-neon styling and window buttons added. Being derived from it, the app theme is
-GPL-3+ too; see /usr/share/common-licenses/GPL-3.
+Files: usr/share/themes/SolarBase/*
+Copyright: 2012-2014 Linux Mint; 2026 Akeilan
+License: GPL-3+
+ The SolarBase app theme (GTK 3) is a modified version of Mint-L-Dark-Purple
+ from Linux Mint's mint-l-theme (https://github.com/linuxmint/mint-l-theme):
+ its colours are remapped and neon styling and window buttons added. Being
+ derived from it, the app theme is GPL-3+ too; see
+ /usr/share/common-licenses/GPL-3.
 
-Icons and cursors SolarBase does not draw come from the separately installed
-papirus-icon-theme (Papirus Development Team, GPL-3) and bibata-cursor-theme
-(Abdulkaiz Khatri, GPL-3); none of their files are shipped here.
+Files: usr/share/fonts/truetype/solarbase/SolarBaseMono-Bold.ttf
+Copyright: Bitstream (Vera); DejaVu contributors (public domain); 2026 Akeilan
+License: Bitstream-Vera
+ SolarBase Mono is derived from DejaVu Sans Mono Bold. The Bitstream Vera
+ Fonts licence allows changes to fonts renamed without "Bitstream" or "Vera",
+ as this one is. See /usr/share/doc/fonts-dejavu-core/copyright for the full
+ licence.
 
-SolarBase Mono (SolarBaseMono-Bold.ttf) is derived from DejaVu
-Sans Mono Bold. DejaVu fonts are (c) Bitstream (Vera) and the DejaVu
-changes are in the public domain; the Bitstream Vera Fonts licence allows
-changes to fonts renamed without "Bitstream" or "Vera", as this one is.
-See /usr/share/doc/fonts-dejavu-core/copyright for the full licence.
+Comment: Icons and cursors SolarBase does not draw come from the separately
+ installed papirus-icon-theme (Papirus Development Team, GPL-3) and
+ bibata-cursor-theme (Abdulkaiz Khatri, GPL-3); none of their files are
+ shipped here.
