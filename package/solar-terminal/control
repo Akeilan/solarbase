@@ -1,0 +1,13 @@
+Package: solar-terminal
+Version: @VERSION@
+Architecture: amd64
+Maintainer: SolarBase <348769635+Akeilan@users.noreply.github.com>
+Installed-Size: @SIZE@
+Depends: ${SHLIBS}, fonts-dejavu-mono
+Provides: x-terminal-emulator
+Section: x11
+Priority: optional
+Description: Native SolarBase terminal with glass blur
+ A small GTK3 and VTE terminal carrying the SolarBase colour palette,
+ translucent background, and compositor blur request without forking
+ gnome-terminal.

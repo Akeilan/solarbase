@@ -2,6 +2,10 @@
 set -e
 U=solarbase-flatpak-update.timer
 if [ "$1" = remove ] || [ "$1" = purge ]; then
+    if [ "$(dpkg-divert --listpackage /etc/os-release 2>/dev/null)" = "solarbase-system" ]; then
+        rm -f /etc/os-release
+        dpkg-divert --package solarbase-system --remove --rename --divert /etc/os-release.ubuntu /etc/os-release >/dev/null || true
+    fi
     command -v update-grub >/dev/null && [ -d /boot/grub ] && update-grub 2>/dev/null || true
 fi
 if [ -d /run/systemd/system ]; then systemctl --system daemon-reload >/dev/null || true; fi

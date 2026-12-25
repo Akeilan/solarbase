@@ -4,7 +4,7 @@ Architecture: all
 Maintainer: SolarBase <348769635+Akeilan@users.noreply.github.com>
 Installed-Size: @SIZE@
 Depends: orrery-desktop (>= 0.2.13), plymouth (>= 0.9.5), fontconfig, papirus-icon-theme, bibata-cursor-theme
-Recommends: slick-greeter, initramfs-tools, cairo-dock-core, cairo-dock-animated-icons-plug-in,
+Recommends: solar-terminal, slick-greeter, initramfs-tools, cairo-dock-core, cairo-dock-animated-icons-plug-in,
  cairo-dock-icon-effect-plug-in, cairo-dock-illusion-plug-in, cairo-dock-showdesktop-plug-in,
  cairo-dock-dustbin-plug-in, cairo-dock-dialog-rendering-plug-in, cairo-dock-drop-indicator-plug-in,
  cairo-dock-rendering-plug-in, mesa-utils

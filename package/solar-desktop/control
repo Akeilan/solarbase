@@ -1,0 +1,14 @@
+Package: solar-desktop
+Version: @VERSION@
+Architecture: all
+Maintainer: Solar <348769635+Akeilan@users.noreply.github.com>
+Installed-Size: @SIZE@
+Section: metapackages
+Priority: optional
+Depends: orrery-desktop, orrery-default-session, solarbase, solarpunk-destiny, solarbase-system, atlas-directory, software-library, solar-terminal
+Recommends: cairo-dock-core, conky-all, gdebi, mousepad, atril, ristretto, celluloid, papirus-icon-theme, bibata-cursor-theme, network-manager-gnome, blueman, system-config-printer, unattended-upgrades, flatpak, bpss
+Description: The Solar desktop environment (metapackage)
+ Pulls in the full Solar desktop stack—Orrery, SolarBase, Solarpunk Destiny,
+ system defaults, Atlas, Software Library, and Solar Terminal—without pinning
+ exact versions, so every individual package remains independently upgradable
+ and keeps pace with this metapackage.

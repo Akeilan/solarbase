@@ -1,3 +1,10 @@
+solarbase (0.2.8) noble; urgency=medium
+
+  * Point the default dock terminal launcher at solar-terminal instead of
+    the forked gnome-terminal package.
+
+ -- SolarBase <348769635+Akeilan@users.noreply.github.com>  Fri, 25 Dec 2026 23:20:00 +0100
+
 solarbase (0.2.7) noble; urgency=medium
 
   * No longer carries the old package name; the backups made under it are

@@ -1,15 +1,20 @@
 #!/bin/sh
-# Builds build/solarbase_<v>_all.deb, build/solarpunk-destiny_<v>_all.deb and
-# build/solarbase-system_<v>_all.deb (its own version: package/solarbase-system/VERSION)
-# from this repository (committed or not).
+# Builds SolarBase packages from this repository (committed or not).
+# Set ONLY="solarbase solarbase-system solar-terminal solar-desktop" to skip
+# unchanged packages (important so solarpunk-destiny's video .deb keeps its hash).
 set -e
 cd "$(dirname "$0")/.."
 VERSION=$(cat package/VERSION)
 T=retro-theme
 mkdir -p build
 
-finish() {   # $1 the package, $2 its root: control, scripts, docs, permissions, the .deb
-    P=package/$1; R=$2
+want() {
+    [ -z "${ONLY:-}" ] && return 0
+    case " $ONLY " in *" $1 "*) return 0;; *) return 1;; esac
+}
+
+finish() {   # $1 the package, $2 its root, $3 optional arch (default all), $4 optional shlibs
+    P=package/$1; R=$2; ARCH=${3:-all}; SHLIBS=${4:-}
     V=$VERSION; [ -f $P/VERSION ] && V=$(cat $P/VERSION)
     mkdir -p $R/DEBIAN $R/usr/share/doc/$1
     cp $P/copyright $R/usr/share/doc/$1/
@@ -18,18 +23,20 @@ finish() {   # $1 the package, $2 its root: control, scripts, docs, permissions,
     [ -f $P/conffiles ] && cp $P/conffiles $R/DEBIAN/
     [ -f $P/triggers ] && cp $P/triggers $R/DEBIAN/
     SIZE=$(du -sk --exclude=DEBIAN $R | cut -f1)
-    sed -e "s/@VERSION@/$V/g" -e "s/@SIZE@/$SIZE/" $P/control > $R/DEBIAN/control
+    sed -e "s/@VERSION@/$V/g" -e "s/@SIZE@/$SIZE/" -e "s/\${SHLIBS}/$SHLIBS/" $P/control > $R/DEBIAN/control
     find $R -type d -exec chmod 755 {} +; find $R -type f -exec chmod 644 {} +
     chmod 755 $R/DEBIAN/postinst $R/DEBIAN/prerm $R/DEBIAN/postrm
+    [ -d $R/usr/bin ] && chmod 755 $R/usr/bin/*
     [ -d $R/usr/share/solarpunk-destiny/hud ] && chmod 755 $R/usr/share/solarpunk-destiny/hud/sensors.sh
     [ -f $R/usr/libexec/solarbase/solarbase-dock ] && chmod 755 $R/usr/libexec/solarbase/solarbase-dock
     for x in split-apt-suites install-deb no-release-upgrade drop-mmdebstrap-apt-conf; do
         if [ -f $R/usr/libexec/solarbase/$x ]; then chmod 755 $R/usr/libexec/solarbase/$x; fi
     done
-    fakeroot dpkg-deb --build -Zxz $R build/$1_${V}_all.deb
+    fakeroot dpkg-deb --build -Zxz $R build/$1_${V}_${ARCH}.deb
 }
 
 # ---- SolarBase: the app theme, icons, cursors, font, neon backgrounds, sounds, splash
+if want solarbase; then
 R=build/solarbase; rm -rf $R; S=$R/usr/share
 mkdir -p $S/themes/SolarBase $S/icons
 cp -r themes/SolarBase/gtk-3.0 themes/SolarBase/index.theme $S/themes/SolarBase/
@@ -52,8 +59,10 @@ cp $T/dock-icons/*.svg $S/solarbase/dock/icons/
 cp package/solarbase/dock/solarbase-dock $R/usr/libexec/solarbase/
 cp package/solarbase/dock/cairo-dock.desktop $R/etc/xdg/autostart/
 finish solarbase $R
+fi
 
 # ---- Solarpunk Destiny: the river, orchard and solar backgrounds, the monitor card, Atlas's defaults, splash
+if want solarpunk-destiny; then
 R=build/solarpunk-destiny; rm -rf $R; S=$R/usr/share; P=package/solarpunk-destiny
 B=$S/backgrounds/solarpunk-destiny; mkdir -p $B
 cp $T/wallpaper-river.mp4 $B/river.mp4; cp $T/wallpaper-river.png $B/river.png
@@ -69,9 +78,29 @@ mkdir -p $S/plymouth/themes/solarpunk-destiny
 cp destiny/splash/*.png destiny/splash/solarpunk-destiny.plymouth destiny/splash/solarpunk-destiny.script $S/plymouth/themes/solarpunk-destiny/
 mkdir -p $S/glib-2.0/schemas; cp $P/zz_solarpunk-destiny.gschema.override $S/glib-2.0/schemas/
 finish solarpunk-destiny $R
+fi
 
-# ---- SolarBase system settings: no Snap, Electron sandbox, shutdown timeout, NetworkManager,
-# os-prober, package cache cleanup, daily Flatpak updates, the .deb double-click, the source-line mend
+# ---- SolarBase system settings & OS identity
+if want solarbase-system; then
 R=build/solarbase-system; rm -rf $R; mkdir -p $R
 cp -r package/solarbase-system/etc package/solarbase-system/usr $R/
 finish solarbase-system $R
+fi
+
+# ---- Solar Terminal: native GTK3 + VTE terminal with SolarBase colors and blur
+if want solar-terminal; then
+R=build/solar-terminal; rm -rf $R; mkdir -p $R/usr/bin $R/usr/share/applications
+CFLAGS_T="$(pkg-config --cflags gtk+-3.0 vte-2.91 x11)"
+LIBS_T="$(pkg-config --libs gtk+-3.0 vte-2.91 x11)"
+cc -O2 -Wall -Wextra -Wno-deprecated-declarations -std=gnu11 $CFLAGS_T -o $R/usr/bin/solar-terminal terminal/solar-terminal.c $LIBS_T
+strip --strip-unneeded $R/usr/bin/solar-terminal
+cp terminal/solar-terminal.desktop $R/usr/share/applications/solar-terminal.desktop
+SHLIBS="libc6, libglib2.0-0t64, libgtk-3-0t64, libvte-2.91-0, libpango-1.0-0, libx11-6"
+finish solar-terminal $R amd64 "$SHLIBS"
+fi
+
+# ---- Solar Desktop metapackage (unpinned dependencies so each package stays independent)
+if want solar-desktop; then
+R=build/solar-desktop; rm -rf $R; mkdir -p $R
+finish solar-desktop $R
+fi

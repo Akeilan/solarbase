@@ -10,6 +10,9 @@ if [ "$1" = --in-terminal ]; then
 fi
 [ -n "$1" ] || { echo "usage: install-deb FILE.deb" >&2; exit 2; }
 [ -x /usr/bin/gdebi-gtk ] && exec /usr/bin/gdebi-gtk "$1"
+if command -v solar-terminal >/dev/null; then
+    exec solar-terminal --title="Install package" -- "$0" --in-terminal "$1"
+fi
 if command -v gnome-terminal >/dev/null; then
     exec gnome-terminal --title="Install package" -- "$0" --in-terminal "$1"
 fi

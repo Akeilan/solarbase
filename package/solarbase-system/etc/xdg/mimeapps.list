@@ -1,0 +1,23 @@
+[Default Applications]
+inode/directory=atlas.desktop;
+x-scheme-handler/http=com.brave.Browser.desktop;
+x-scheme-handler/https=com.brave.Browser.desktop;
+text/html=com.brave.Browser.desktop;
+x-scheme-handler/mailto=me.proton.Mail.desktop;
+text/plain=org.xfce.mousepad.desktop;
+image/png=org.xfce.ristretto.desktop;
+image/jpeg=org.xfce.ristretto.desktop;
+image/webp=org.xfce.ristretto.desktop;
+image/gif=org.xfce.ristretto.desktop;
+image/svg+xml=org.xfce.ristretto.desktop;
+application/pdf=atril.desktop;
+application/epub+zip=atril.desktop;
+video/mp4=io.github.celluloid_player.Celluloid.desktop;
+video/webm=io.github.celluloid_player.Celluloid.desktop;
+video/x-matroska=io.github.celluloid_player.Celluloid.desktop;
+audio/mpeg=org.bpss.Music.desktop;
+audio/flac=org.bpss.Music.desktop;
+audio/ogg=org.bpss.Music.desktop;
+application/vnd.oasis.opendocument.text=bpss-writer.desktop;
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=bpss-writer.desktop;
+application/vnd.debian.binary-package=gdebi.desktop;

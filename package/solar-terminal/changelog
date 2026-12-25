@@ -1,0 +1,7 @@
+solar-terminal (1.0.0) noble; urgency=medium
+
+  * Initial release: native GTK3 + VTE terminal with the SolarBase palette,
+    translucent background, and Orrery glass blur. Replaces the forked
+    gnome-terminal package.
+
+ -- SolarBase <348769635+Akeilan@users.noreply.github.com>  Fri, 25 Dec 2026 23:20:00 +0100

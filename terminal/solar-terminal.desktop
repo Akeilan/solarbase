@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Solar Terminal
+Comment=Native SolarBase terminal with glass blur
+Exec=solar-terminal
+TryExec=solar-terminal
+Icon=/usr/share/solarbase/dock/icons/terminal.svg
+Terminal=false
+Type=Application
+Categories=System;TerminalEmulator;
+StartupWMClass=solar-terminal
+Keywords=shell;prompt;command;commandline;cmd;

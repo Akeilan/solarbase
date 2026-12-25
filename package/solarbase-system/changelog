@@ -1,3 +1,13 @@
+solarbase-system (0.4.0) noble; urgency=medium
+
+  * Solar OS identity: divert /etc/os-release to /usr/share/solarbase/os-release
+    (keeping ID_LIKE="ubuntu debian" and UBUNTU_CODENAME=noble), set
+    GRUB_DISTRIBUTOR="Solar", and ship system-wide /etc/xdg/mimeapps.list.
+  * Retire the gnome-terminal fork pin in /etc/apt/preferences.d/solar and
+    prefer solar-terminal in install-deb.
+
+ -- SolarBase <348769635+Akeilan@users.noreply.github.com>  Fri, 25 Dec 2026 23:20:00 +0100
+
 solarbase-system (0.3.3) noble; urgency=medium
 
   * Removes the apt settings file the ISO build left behind (only when it

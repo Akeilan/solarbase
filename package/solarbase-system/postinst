@@ -11,6 +11,18 @@ if [ "$1" = configure ]; then
     # the apt settings file the ISO build left behind (no package descriptions in the
     # user's language): removed only while it holds just what the build wrote
     /usr/libexec/solarbase/drop-mmdebstrap-apt-conf || true
+    # Solar OS identity: divert /etc/os-release (a symlink to /usr/lib/os-release) so
+    # base-files upgrades never clash or overwrite Solar's branding.
+    if [ -e /etc/os-release ] || [ -L /etc/os-release ]; then
+        if [ -z "$(dpkg-divert --listpackage /etc/os-release 2>/dev/null)" ]; then
+            dpkg-divert --package solarbase-system --add --rename --divert /etc/os-release.ubuntu /etc/os-release >/dev/null
+        fi
+    fi
+    ln -sf /usr/share/solarbase/os-release /etc/os-release
+    # Retire the old forked gnome-terminal pin once solar-terminal takes over.
+    if [ -f /etc/apt/preferences.d/solar ] && grep 'gnome-terminal' /etc/apt/preferences.d/solar >/dev/null; then
+        rm -f /etc/apt/preferences.d/solar
+    fi
 fi
 # Solar stays on 24.04: the release upgrader never offers a new Ubuntu release. Again
 # whenever its package puts its file back (the trigger in DEBIAN/triggers).

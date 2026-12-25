@@ -4,3 +4,4 @@
 /etc/NetworkManager/conf.d/50-solarbase.conf
 /etc/sysctl.d/20-solarbase-userns.conf
 /etc/systemd/system.conf.d/50-solarbase.conf
+/etc/xdg/mimeapps.list

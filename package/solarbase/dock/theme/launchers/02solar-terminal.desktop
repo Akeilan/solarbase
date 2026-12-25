@@ -32,7 +32,7 @@ prevent inhibate=false
 
 #K[Default] Class of the program:
 #{The only reason you may want to modify this parameter is if you made this launcher by hands. If you dropped it into the dock from the menu, it is nearly sure that you shouldn't touch it. It defines the class of the program, which is useful to link the application with its launcher.}
-StartupWMClass=Gnome-terminal
+StartupWMClass=solar-terminal
 
 #b Run in a terminal?
 Terminal=false
@@ -46,4 +46,4 @@ Order=2
 
 Icon Type=0
 Type=Application
-Origin=/usr/share/applications/org.gnome.Terminal.desktop
+Origin=/usr/share/applications/solar-terminal.desktop
