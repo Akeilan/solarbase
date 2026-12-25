@@ -9,6 +9,12 @@ if [ "$1" = configure ]; then
     # ubuntu.list.solarbase.bak. Does nothing to a file that's right already.
     /usr/libexec/solarbase/split-apt-suites /etc/apt/sources.list.d/ubuntu.list || true
 fi
+# Solar stays on 24.04: the release upgrader never offers a new Ubuntu release. Again
+# whenever its package puts its file back (the trigger in DEBIAN/triggers).
+if [ "$1" = configure ] || [ "$1" = triggered ]; then
+    /usr/libexec/solarbase/no-release-upgrade || true
+fi
+[ "$1" = triggered ] && exit 0
 # daily Flatpak updates: everyone's apps (system timer) and each user's own (user timer, from
 # their next login). On the first install they're switched on; after that a choice to turn
 # one off is kept. (The same steps debhelper writes.)

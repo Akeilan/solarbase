@@ -16,13 +16,14 @@ finish() {   # $1 the package, $2 its root: control, scripts, docs, permissions,
     gzip -9n -c $P/changelog > $R/usr/share/doc/$1/changelog.gz
     cp $P/postinst $P/prerm $P/postrm $R/DEBIAN/
     [ -f $P/conffiles ] && cp $P/conffiles $R/DEBIAN/
+    [ -f $P/triggers ] && cp $P/triggers $R/DEBIAN/
     SIZE=$(du -sk --exclude=DEBIAN $R | cut -f1)
     sed -e "s/@VERSION@/$V/g" -e "s/@SIZE@/$SIZE/" $P/control > $R/DEBIAN/control
     find $R -type d -exec chmod 755 {} +; find $R -type f -exec chmod 644 {} +
     chmod 755 $R/DEBIAN/postinst $R/DEBIAN/prerm $R/DEBIAN/postrm
     [ -d $R/usr/share/solarpunk-destiny/hud ] && chmod 755 $R/usr/share/solarpunk-destiny/hud/sensors.sh
     [ -f $R/usr/libexec/solarbase/solarbase-dock ] && chmod 755 $R/usr/libexec/solarbase/solarbase-dock
-    for x in split-apt-suites install-deb; do
+    for x in split-apt-suites install-deb no-release-upgrade; do
         if [ -f $R/usr/libexec/solarbase/$x ]; then chmod 755 $R/usr/libexec/solarbase/$x; fi
     done
     fakeroot dpkg-deb --build -Zxz $R build/$1_${V}_all.deb

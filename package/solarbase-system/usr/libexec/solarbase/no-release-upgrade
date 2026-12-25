@@ -1,0 +1,21 @@
+#!/bin/sh
+# no-release-upgrade [FILE]   (default /etc/update-manager/release-upgrades)
+# Solar stays on Ubuntu 24.04: the release upgrader (do-release-upgrade, the update
+# notices) is set never to offer a new Ubuntu release, Prompt=never in its [DEFAULT]
+# section. The rest of the file stays as it is; a file already set isn't touched,
+# and with no such file (the upgrader isn't installed) nothing happens. Run again
+# by a dpkg trigger whenever the upgrader's package puts its own file back.
+# Exit status: 0 set (or already so), 1 no such file, 2 error.
+set -e
+F=${1:-/etc/update-manager/release-upgrades}
+[ -f "$F" ] || exit 1
+awk '
+    /^[ \t]*\[/ { if (indef && !done) { print "Prompt=never"; done = 1 }
+                  indef = ($0 ~ /^[ \t]*\[DEFAULT\][ \t]*$/); seen = seen || indef; print; next }
+    indef && /^[ \t]*Prompt[ \t]*=/ { if (!done) print "Prompt=never"; done = 1; next }
+    { print }
+    END { if (!seen) { print ""; print "[DEFAULT]" } if (!done) print "Prompt=never" }' "$F" > "$F.solarbase-new" \
+    || { rm -f "$F.solarbase-new"; exit 2; }
+if cmp -s "$F" "$F.solarbase-new"; then rm -f "$F.solarbase-new"; exit 0; fi
+chmod --reference="$F" "$F.solarbase-new"; chown --reference="$F" "$F.solarbase-new" 2>/dev/null || true
+mv "$F.solarbase-new" "$F"
