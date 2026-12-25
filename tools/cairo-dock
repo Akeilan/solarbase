@@ -2,11 +2,11 @@
 # Stands in front of /usr/bin/cairo-dock (linked as ~/.local/bin/cairo-dock).
 # Everything opened from the dock starts in the dock's own folder and with its
 # environment, so it always starts at home, whoever restarts it and from where.
-# Started from inside a Claude session, it takes the desktop's environment
+# Started from inside a Claude session, it takes the desktop's (orrery's) environment
 # instead of that session's.
 cd "$HOME" || exit 1
 if [ -n "${CLAUDECODE:-}" ]; then
-  desk=$(pgrep -u "$(id -u)" -x cinnamon | head -1)
+  desk=$(pgrep -u "$(id -u)" -x orrery | head -1)
   if [ -n "$desk" ] && mapfile -d '' -t vars < "/proc/$desk/environ" && [ "${#vars[@]}" -gt 5 ]; then
     exec env -i "${vars[@]}" PWD="$HOME" /usr/bin/cairo-dock "$@"
   fi
