@@ -1,3 +1,20 @@
+solarbase-system (0.3.1) noble; urgency=medium
+
+  * Depends on gdebi-core instead of gdebi (GDebi's window is only
+    suggested now). GDebi recommends lintian, and with recommends on, the
+    automatic update installed 151 packages (about 219 MB of Perl modules
+    and compilers) to bring it. Double-clicking a .deb still installs it:
+    a small handler opens GDebi's window where GDebi is installed, and
+    otherwise GDebi's text installer in a terminal.
+  * Mends the Ubuntu source line of Solar's first installs: one line in
+    /etc/apt/sources.list.d/ubuntu.list named noble, noble-updates and
+    noble-backports, and apt reads only the first suite, so updates and
+    backports never arrived. It becomes one line per suite, with the same
+    address, options and components; the original is kept as
+    ubuntu.list.solarbase.bak. A file that's right already isn't touched.
+
+ -- SolarBase <348769635+Akeilan@users.noreply.github.com>  Fri, 25 Dec 2026 10:00:00 +0100
+
 solarbase-system (0.3.0) noble; urgency=medium
 
   * Depends on GDebi (Ubuntu's), so double-clicking a downloaded .deb

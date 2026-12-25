@@ -1,0 +1,70 @@
+#!/bin/sh
+# split-apt-suites FILE
+# Mends a one-line apt source entry that names several suites, as Solar's first installs
+# (solar-20261220) wrote in /etc/apt/sources.list.d/ubuntu.list:
+#   deb http://archive.ubuntu.com/ubuntu noble noble-updates noble-backports main restricted ...
+# apt takes only the first word after the address as the suite and the rest as components,
+# so noble-updates and noble-backports were never read. Each such line becomes one line per
+# suite, with the same type, options, address and components (and a trailing comment kept on
+# the first). Lines already right, comments and anything else stay exactly as they are; a
+# file with nothing to mend isn't touched at all. The original is kept beside it as
+# FILE.solarbase.bak (apt ignores .bak files).
+# Exit status: 0 mended, 1 nothing to mend (or no such file), 2 error.
+set -e
+F=$1
+[ -n "$F" ] || { echo "usage: split-apt-suites FILE" >&2; exit 2; }
+[ -f "$F" ] || exit 1
+
+mend() {
+    awk '
+    function is_suite(tok, code) { return tok == code || index(tok, code "-") == 1 }
+    {
+        line = $0
+        if (line ~ /^[ \t]*(#|$)/) { print line; next }
+        body = line; tail = ""
+        if ((h = index(body, "#")) > 0) { tail = substr(body, h); body = substr(body, 1, h - 1) }
+        n = split(body, t, /[ \t]+/); i = 1
+        if (t[1] == "") i = 2                       # leading blanks
+        type = t[i++]
+        if (type != "deb" && type != "deb-src") { print line; next }
+        opts = ""
+        if (substr(t[i], 1, 1) == "[") {            # options, possibly several words
+            opts = t[i]
+            while (opts !~ /\]$/ && i < n) opts = opts " " t[++i]
+            i++
+        }
+        uri = t[i++]; first = t[i++]
+        code = first; sub(/-.*/, "", code)
+        if (uri == "" || first == "" || code == "" || first ~ /\/$/) { print line; next }   # flat repos: "./" etc.
+        ns = 1; s[1] = first
+        while (i <= n && t[i] != "" && is_suite(t[i], code)) s[++ns] = t[i++]
+        if (ns == 1) { print line; next }
+        comps = ""
+        for (; i <= n; i++) if (t[i] != "") comps = comps " " t[i]
+        if (comps == "") { print line; next }       # only suites, no components: not ours to guess
+        pre = type (opts != "" ? " " opts : "") " " uri
+        for (k = 1; k <= ns; k++) {
+            out = pre " " s[k] comps
+            if (k == 1 && tail != "") out = out " " tail
+            print out; changed = 1
+        }
+    }
+    END { exit changed ? 0 : 1 }' "$1"
+}
+
+TMP=$(mktemp --suffix=.bak "$F.solarbase-new.XXXXXX") || exit 2
+trap 'rm -f "$TMP"' EXIT
+cp -p "$F" "$TMP"                                 # same owner and mode
+if ! mend "$F" > "$TMP"; then exit 1; fi
+# drop a mended line that the file already had word for word elsewhere (apt would warn twice)
+awk 'NR==FNR { if ($0 !~ /^[ \t]*#/) { k=$0; gsub(/[ \t]+/, " ", k); sub(/^ /, "", k); sub(/ $/, "", k); old[k]++ } next }
+     { k=$0; gsub(/[ \t]+/, " ", k); sub(/^ /, "", k); sub(/ $/, "", k)
+       if (k ~ /^#/ || k == "") { print; next }
+       if (seen[k]++ && old[k] < seen[k]) next
+       print }' "$F" "$TMP" > "$TMP.d" && cat "$TMP.d" > "$TMP"; rm -f "$TMP.d"
+B="$F.solarbase.bak"
+[ -e "$B" ] && B="$F.solarbase-$(date +%Y%m%d%H%M%S).bak"
+cp -p "$F" "$B"
+mv "$TMP" "$F"
+trap - EXIT
+echo "$F: one line per suite now (the original is in $B)"
