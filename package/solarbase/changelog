@@ -1,3 +1,10 @@
+solarbase (0.2.7) noble; urgency=medium
+
+  * No longer carries the old package name; the backups made under it are
+    left as they are.
+
+ -- SolarBase <348769635+Akeilan@users.noreply.github.com>  Fri, 25 Dec 2026 17:39:04 +0100
+
 solarbase (0.2.6) noble; urgency=medium
 
   * Version in step with solarpunk-destiny 0.2.6 (no changes).

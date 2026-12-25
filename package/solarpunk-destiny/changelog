@@ -1,3 +1,9 @@
+solarpunk-destiny (0.2.7) noble; urgency=medium
+
+  * Version in step with solarbase 0.2.7 (no changes).
+
+ -- SolarBase <348769635+Akeilan@users.noreply.github.com>  Fri, 25 Dec 2026 17:39:04 +0100
+
 solarpunk-destiny (0.2.6) noble; urgency=medium
 
   * The orchard road drift seen looking back down the road, for a second
